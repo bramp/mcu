@@ -1063,9 +1063,9 @@ function computeSceneTiming() {
 // -------------------
 //
 // Compute the position of characters within a scene.
-// 
+//
 // Takes the list of appearances and spaces them evenly in a specific order.
-// 
+//
 function computeAppearancePositions() {
 	scenes.forEach(function(scene){
 		scene._padding = scene.padding || scenePadding;
@@ -1105,9 +1105,9 @@ function computeAppearancePositions() {
 // ---------------
 //
 // Compute the actual x and y positions for each scene.
-// 
+//
 // The scene's position is based on the average positions of the apperances in the group.
-// 
+//
 function computeScenePositions() {
 	var min_x = 0;
 	var min_y = 0;

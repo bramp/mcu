@@ -1,0 +1,17 @@
+dist/
+node_modules/
+coverage/
+cache/
+.venv/
+package-lock.json
+uv.lock
+
+# Generated dataset files (formatted by fetch.py)
+film.json
+abc.json
+netflix.json
+disney.json
+all.json
+
+# Vendored legacy layout file (modernized separately)
+narrative.js

@@ -1,25 +1,74 @@
-.PHONY: all clean deps server
+# MCU Character Timeline Makefile
 
-all: film.json netflix.json abc.json
+.PHONY: all install format format-check analyze test test-ci test-ci-py test-ci-js fix upgrade check-upgrade clean data server
+
+all: format-check analyze test
+
+install:
+	uv sync --locked
+	npm ci
+
+format:
+	uv run ruff format .
+	npx prettier --write .
+
+format-check:
+	uv run ruff format --check .
+	npx prettier --check .
+
+analyze:
+	uv run ruff check .
+	uv run mypy fetch.py tests
+	npm run lint
+
+test:
+	uv run pytest
+	npm test
+
+test-ci: test-ci-py test-ci-js
+
+test-ci-py:
+	uv run ruff format --check .
+	uv run ruff check .
+	uv run mypy fetch.py tests
+	uv run pytest -v
+
+test-ci-js:
+	npx prettier --check .
+	npm run lint
+	npm test
+	npm run build
+
+fix:
+	uv run ruff check --fix .
+	uv run ruff format .
+	npx eslint --fix .
+	npx prettier --write .
+
+upgrade:
+	uv lock --upgrade && uv sync
+	npm update
+
+check-upgrade:
+	npm outdated || true
 
 clean:
-	rm film.json netflix.json abc.json
+	rm -rf dist .pytest_cache .mypy_cache .ruff_cache coverage
 
+# Data pipeline targets
 cache:
-	mkdir cache
+	mkdir -p cache
 
-deps:
-	pip3 install sortedcontainers
-
-server:
-	python -m SimpleHTTPServer 8000
+data: film.json netflix.json abc.json
 
 film.json: fetch.py film.csv cache
-	./fetch.py film.csv | tee film.json
+	uv run python fetch.py film.csv > film.json
 
 netflix.json: fetch.py netflix.csv cache
-	./fetch.py netflix.csv | tee netflix.json
+	uv run python fetch.py netflix.csv > netflix.json
 
 abc.json: fetch.py abc.csv cache
-	./fetch.py abc.csv | tee abc.json
+	uv run python fetch.py abc.csv > abc.json
 
+server:
+	uv run python -m http.server 8000
