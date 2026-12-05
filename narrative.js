@@ -708,6 +708,7 @@ narrative.layout = function() {
 	computeSceneTiming();
 	computeAppearancePositions();
 	computeScenePositions();
+	optimizeVerticalLayout();
 	createIntroductionNodes();
 	computeIntroductionPositions();
 	createLinks();
@@ -1157,6 +1158,67 @@ function computeScenePositions() {
 	});
 }
 
+// Optimize vertical layout
+// ------------------------
+//
+// Preserves each scene's vertical group lane (so franchise intro labels keep
+// clean, straight horizontal lines) while iteratively ordering returning
+// characters within each scene by the average y of their previous/next
+// appearances to minimize vertical travel and line crossings.
+function optimizeVerticalLayout() {
+	if (orientation === 'vertical') {
+		return;
+	}
+
+	function orderSceneAppearances(scene) {
+		var prevIndex = new Map();
+		var targetY = new Map();
+
+		scene.appearances.forEach(function(a, idx) {
+			prevIndex.set(a, idx);
+		});
+
+		scene.appearances.forEach(function(a) {
+			var apps = a.character.appearances;
+			var pos = apps.indexOf(a);
+
+			if (pos > 0) {
+				// Returning character: align toward previous appearance (and gently toward next).
+				var prev = apps[pos - 1];
+				var sum = prev.scene.y + prev.y;
+				var weight = 1;
+				if (pos < apps.length - 1) {
+					var next = apps[pos + 1];
+					sum += (next.scene.y + next.y) * 0.5;
+					weight += 0.5;
+				}
+				targetY.set(a, sum / weight);
+			} else {
+				// Newly introduced character: keep natural open-lane position so intro lines stay flat.
+				targetY.set(a, scene.y + a.y);
+			}
+		});
+
+		scene.appearances.sort(function(a, b) {
+			var diff = targetY.get(a) - targetY.get(b);
+			if (Math.abs(diff) > 1e-6) {
+				return diff;
+			}
+			return prevIndex.get(a) - prevIndex.get(b);
+		});
+
+		scene.appearances.forEach(function(a, i) {
+			a.y = characterPosition(i) + scene._padding[0];
+		});
+	}
+
+	var iter, sweepScenes;
+	for (iter = 0; iter < 8; iter++) {
+		sweepScenes = (iter % 2 === 0) ? scenes : scenes.slice().reverse();
+		sweepScenes.forEach(orderSceneAppearances);
+	}
+}
+
 // Introduction nodes
 // ------------------
 //
@@ -1239,11 +1301,12 @@ function computeIntroductionPositions() {
 	intros.forEach((orientation === 'vertical') ? resolveCollisionsVertical : resolveCollisionsHorizontal);
 
 	// Resolve collisions with horizontal layout.
-	function resolveCollisionsHorizontal(introduction, i){
-		var moveOptions, collisionBounds, introBounds, move, _y, collisions, movable;
+	function resolveCollisionsHorizontal(introduction){
+		var collisionBounds, introBounds, collisions, left, others, amount, guard;
 
 		// Keep moving a single introduction until it no longer collides.
-		while (true) {
+		guard = 0;
+		while (guard++ < 1000) {
 			left = intros.filter(function(intro) {
 				return intro.x < introduction.x;
 			});
@@ -1255,7 +1318,6 @@ function computeIntroductionPositions() {
 				return;
 			}
 
-			// TODO when moving below a scene, it seems to add too much padding.
 			// Select the other introductions attached to this scene, that should also be moved.
 			others = intros.filter(function(intro) {
 				return intro.character.appearances[0].scene == introduction.character.appearances[0].scene;
@@ -1265,7 +1327,8 @@ function computeIntroductionPositions() {
 			collisionBounds = bBox(collisions);
 			introBounds = introduction.bounds();
 
-			amount = collisionBounds[1][1] - introBounds[0][1];
+			// Add at least 1px clearance so floating-point rounding cannot stall the loop.
+			amount = Math.max(collisionBounds[1][1] - introBounds[0][1], 0) + 1;
 			others.forEach(function(other) {
 				other.y += amount;
 			});
