@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <!-- Google Tag Manager -->
     <script>
@@ -32,7 +32,12 @@
     </noscript>
     <!-- End Google Tag Manager (noscript) -->
     <main class="home">
-      <h1>Marvel Cinematic Universe — Character Timelines</h1>
+      <div class="home-header">
+        <h1>Marvel Cinematic Universe — Character Timelines</h1>
+        <button id="theme-toggle" type="button" aria-label="Switch theme">
+          ☀
+        </button>
+      </div>
       <p class="subtitle">
         Interactive narrative charts showing how characters cross over between
         MCU films and television series (Phases 1–6). Click any character, line,
@@ -89,5 +94,9 @@
         <a href="https://github.com/bramp/mcu">GitHub</a>
       </footer>
     </main>
+    <script type="module">
+      import { initTheme } from "./chart.js";
+      initTheme();
+    </script>
   </body>
 </html>

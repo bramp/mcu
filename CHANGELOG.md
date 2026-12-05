@@ -15,9 +15,9 @@ Major modernization after splitting `bramp/mcu` out of `bramp/projects` into its
   - Updated `abc.json` (_Agents of S.H.I.E.L.D._ Seasons 1–7) and `netflix.json` with real release dates.
 - **New pages & interactive UX**:
   - Added `index.html` landing page, `all.html`, `disney.html`, shared sticky navigation bar, and `<datalist>` character search with smooth scroll-to-character.
-  - Added Phase band shading, dashed dividers, and `PHASE 1`–`PHASE 6` headers across phased charts.
-  - Added interactive **Phase / Saga filter** (`Infinity Saga (1–3)`, `Multiverse Saga (4–6)`, or individual phases) and **minimum-appearances filter** (`2+` to `8+`).
-  - Added hover tooltips (title, series, phase, release date, recurring cast/appearances) and click-and-drag panning on `#chart-container`.
+  - Added Phase band shading, dashed dividers, `PHASE 1`–`PHASE 6` headers, and a 2008–2026 release-year ruler across phased charts.
+  - Added interactive **Phase / Saga filter** (`Infinity Saga (1–3)`, `Multiverse Saga (4–6)`, or individual phases), **minimum-appearances filter** (`2+` to `8+`), **zoom controls** (`− / 100% / + / Fit` + `Ctrl/Cmd` wheel zoom), and a **Light / Dark theme toggle** (Cinema Dark default).
+  - Added franchise-colored Bezier tracks with luminous active highlight glow, translucent glass pill capsules (dashed borders for Disney+ series on `all.html`), ringed station dots, a **bottom overview minimap scrubber**, a **floating selection card** with clickable jump-to-film / pivot-to-character chips & wiki links, hover tooltips, and click-and-drag panning.
 - **Project infrastructure & CI/CD**:
   - Uniform `Makefile` covering Python (`uv`, `ruff`, `mypy --strict`, `pytest`) and JavaScript (`npm`, `eslint`, `prettier`, `vitest`).
   - SHA-pinned GitHub Actions (`test.yml`, keyless GitHub Pages `deploy.yml`, `dependabot-auto-merge.yml`), `.github/dependabot.yml` with cooldowns, `.pre-commit-config.yaml`, `README.md`, and `CHANGELOG.md`.

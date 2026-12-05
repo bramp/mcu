@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { cssName, filterDataset, wrangle } from "../chart.js";
+import { cssName, filterDataset, isTvEntry, wrangle } from "../chart.js";
 import { build } from "../scripts/build.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
@@ -99,6 +99,24 @@ describe("chart helpers", () => {
     expect(core.characters.length).toBeGreaterThan(0);
     expect(core.characters.length).toBeLessThan(raw.characters.length);
     expect(core.characters.every((c) => c.films >= 8)).toBe(true);
+  });
+
+  it("distinguishes films from Disney+ / TV entries", () => {
+    expect(isTvEntry({ series: "Iron Man", wiki: "Iron Man (film)" })).toBe(
+      false
+    );
+    expect(isTvEntry({ series: "WandaVision", wiki: "WandaVision" })).toBe(
+      true
+    );
+    expect(
+      isTvEntry({
+        series: "Guardians of the Galaxy",
+        wiki: "The Guardians of the Galaxy Holiday Special",
+      })
+    ).toBe(true);
+    expect(
+      isTvEntry({ series: "Daredevil", season: 1, wiki: "Daredevil" })
+    ).toBe(true);
   });
 });
 

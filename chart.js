@@ -8,8 +8,75 @@ const labelSize = [100, 15];
 const textHeight = 15;
 const scenePadding = [5, movieWidth / 2, textHeight, movieWidth / 2];
 
+const DISNEY_SERIES = new Set([
+  "WandaVision",
+  "The Falcon and the Winter Soldier",
+  "Loki",
+  "Hawkeye",
+  "Moon Knight",
+  "Ms. Marvel",
+  "She-Hulk",
+  "Werewolf by Night",
+  "Secret Invasion",
+  "Echo",
+  "Agatha All Along",
+  "Daredevil",
+  "Ironheart",
+  "Wonder Man",
+  "The Punisher",
+  "VisionQuest",
+]);
+
 export function cssName(name) {
   return name.toLowerCase().replace(/\s+/g, "-").replace(/\./g, "");
+}
+
+export function isTvEntry(film) {
+  return Boolean(
+    film.season ||
+    (film.wiki &&
+      (film.wiki.includes("series)") ||
+        film.wiki.includes("Special)") ||
+        film.wiki.includes("Holiday Special"))) ||
+    DISNEY_SERIES.has(film.series)
+  );
+}
+
+export function initTheme() {
+  const saved = (() => {
+    try {
+      return localStorage.getItem("mcu-theme");
+    } catch {
+      return null;
+    }
+  })();
+  const initial = saved === "light" || saved === "dark" ? saved : "dark";
+  applyTheme(initial);
+
+  const btn = document.getElementById("theme-toggle");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme || "dark";
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("mcu-theme", next);
+      } catch {
+        // Ignore storage restrictions.
+      }
+    });
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const btn = document.getElementById("theme-toggle");
+  if (btn) {
+    btn.textContent = theme === "dark" ? "☀" : "☾";
+    btn.title =
+      theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    btn.setAttribute("aria-label", btn.title);
+  }
 }
 
 export function filterDataset(
@@ -92,18 +159,16 @@ function measureTextWidths(svg, characters) {
     return;
   }
 
-  // Prefer Canvas 2D text measurement to avoid synchronous SVG layout reflows.
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext ? canvas.getContext("2d") : null;
   if (ctx) {
-    ctx.font = "12px Helvetica, Arial, sans-serif";
+    ctx.font = "12px system-ui, -apple-system, Helvetica, Arial, sans-serif";
     for (const character of unmeasured) {
-      character.width = Math.ceil(ctx.measureText(character.name).width) + 10;
+      character.width = Math.ceil(ctx.measureText(character.name).width) + 12;
     }
     return;
   }
 
-  // Batched SVG fallback (one append pass, one read pass, one remove pass).
   const tempNodes = unmeasured.map((character) => ({
     character,
     node: svg
@@ -114,20 +179,22 @@ function measureTextWidths(svg, characters) {
       .node(),
   }));
   for (const { character, node } of tempNodes) {
-    character.width = node.getComputedTextLength() + 10;
+    character.width = node.getComputedTextLength() + 12;
   }
   svg.selectAll("text.temp").remove();
 }
 
-/**
- * Appends two overlapping text elements to the container so the back text
- * creates a white halo around the front label.
- */
 function outlineText(parent) {
   const g = parent.append("g");
   g.append("text").attr("class", "outline");
   g.append("text");
   return g;
+}
+
+function wikiUrl(wikiTitle) {
+  return `https://marvel-movies.fandom.com/wiki/${encodeURIComponent(
+    wikiTitle.replace(/ /g, "_")
+  )}`;
 }
 
 function createTooltip() {
@@ -228,7 +295,6 @@ function enableDragPan(containerEl, tooltip) {
     dragging = false;
     if (moved) {
       containerEl.classList.remove("is-panning");
-      // Suppress the synthetic click right after a drag gesture.
       const suppressClick = (e) => {
         e.stopPropagation();
         e.preventDefault();
@@ -250,6 +316,8 @@ function enableDragPan(containerEl, tooltip) {
 }
 
 export async function loadNarrative(file) {
+  initTheme();
+
   const dataPromise = fetch(file, {
     mode: "cors",
     credentials: "same-origin",
@@ -260,9 +328,8 @@ export async function loadNarrative(file) {
     return res.json();
   });
 
-  const container = d3.select("#chart-container").empty()
-    ? d3.select("body")
-    : d3.select("#chart-container");
+  const containerEl = document.getElementById("chart-container");
+  const container = containerEl ? d3.select(containerEl) : d3.select("body");
 
   const svg = container
     .append("svg")
@@ -272,19 +339,190 @@ export async function loadNarrative(file) {
   const phaseLayer = svg.append("g").attr("class", "phase-bands");
   const bodyLayer = svg.append("g").attr("class", "chart-body");
   const tooltip = createTooltip();
-  enableDragPan(document.getElementById("chart-container"), tooltip);
+  enableDragPan(containerEl, tooltip);
+
+  // Floating selection card (bottom-right)
+  const selectionCard = document.createElement("aside");
+  selectionCard.id = "selection-card";
+  selectionCard.className = "selection-card";
+  selectionCard.setAttribute("aria-live", "polite");
+  selectionCard.hidden = true;
+  document.body.appendChild(selectionCard);
+
+  // Bottom overview minimap scrubber
+  const minimapDock = document.createElement("div");
+  minimapDock.id = "minimap-dock";
+  minimapDock.className = "minimap-dock";
+  minimapDock.hidden = true;
+  document.body.appendChild(minimapDock);
+  const minimapSvg = d3.select(minimapDock).append("svg");
+  const minimapScenesLayer = minimapSvg.append("g");
+  const minimapLinksLayer = minimapSvg.append("g");
+  const minimapViewport = minimapSvg
+    .append("rect")
+    .attr("class", "minimap-viewport")
+    .attr("rx", 3)
+    .attr("ry", 3);
 
   const rawData = await dataPromise;
+  const isMixedCorpus =
+    rawData.films.some((f) => !isTvEntry(f)) &&
+    rawData.films.some((f) => isTvEntry(f));
+
   let films = [];
   let lastLayout = null;
   let phaseFilter = "all";
   let minAppearances = 2;
+  let zoom = 1;
+  let baseWidth = 1000;
+  let baseHeight = 800;
+  let currentTopOffset = 0;
+  let activeSelection = null;
+
+  function applyZoom(newZoom) {
+    zoom = Math.max(0.25, Math.min(2.0, Number(newZoom.toFixed(2))));
+    svg
+      .attr("width", Math.round(baseWidth * zoom))
+      .attr("height", Math.round(baseHeight * zoom));
+    const zoomLabel = document.getElementById("zoom-reset");
+    if (zoomLabel) {
+      zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+    }
+    updateMinimapViewport();
+  }
+
+  function scrollToPoint(x, y) {
+    if (!containerEl) return;
+    containerEl.scrollTo({
+      left: Math.max(0, x * zoom - containerEl.clientWidth * 0.35),
+      top: Math.max(
+        0,
+        (y + currentTopOffset) * zoom - containerEl.clientHeight * 0.35
+      ),
+      behavior: "smooth",
+    });
+  }
+
+  function renderSelectionCard() {
+    if (!activeSelection) {
+      selectionCard.hidden = true;
+      return;
+    }
+
+    selectionCard.replaceChildren();
+
+    const header = document.createElement("div");
+    header.className = "selection-card-header";
+    const titleEl = document.createElement("h2");
+    titleEl.className = "selection-card-title";
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "selection-card-close";
+    closeBtn.textContent = "×";
+    closeBtn.setAttribute("aria-label", "Close details");
+    closeBtn.addEventListener("click", () => clearHighlight());
+    header.append(titleEl, closeBtn);
+    selectionCard.appendChild(header);
+
+    const meta = document.createElement("div");
+    meta.className = "selection-card-meta";
+    const chips = document.createElement("div");
+    chips.className = "selection-card-chips";
+    const footer = document.createElement("div");
+    footer.className = "selection-card-footer";
+
+    if (activeSelection.type === "character") {
+      const ch = activeSelection.item;
+      titleEl.textContent = ch.name;
+
+      const badge = document.createElement("span");
+      badge.className = `series-badge s-${cssName(ch.mainseries)}`;
+      badge.textContent = ch.mainseries;
+      meta.appendChild(badge);
+
+      const scenes = ch.appearances.map((a) => a.scene);
+      const years = scenes
+        .map((s) => (s.released ? s.released.slice(0, 4) : null))
+        .filter(Boolean);
+      const span =
+        years.length >= 2 && years[0] !== years[years.length - 1]
+          ? ` · ${years[0]}–${years[years.length - 1]}`
+          : years.length === 1
+            ? ` · ${years[0]}`
+            : "";
+      const summary = document.createElement("span");
+      summary.textContent = `${scenes.length} appearance${scenes.length === 1 ? "" : "s"}${span}`;
+      meta.appendChild(summary);
+
+      for (const scene of scenes) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "selection-chip";
+        chip.textContent = scene.name;
+        chip.addEventListener("click", () => {
+          scrollToPoint(scene.x, scene.y + scene.height / 2);
+        });
+        chips.appendChild(chip);
+      }
+
+      const link = document.createElement("a");
+      link.href = wikiUrl(ch.name);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "View on Marvel Movies Wiki ↗";
+      footer.appendChild(link);
+    } else {
+      const film = activeSelection.item;
+      titleEl.textContent = film.name;
+
+      const badge = document.createElement("span");
+      badge.className = `series-badge s-${cssName(film.series)}`;
+      badge.textContent = film.series;
+      meta.appendChild(badge);
+
+      const infoParts = [];
+      if (film.phase) infoParts.push(`Phase ${film.phase}`);
+      if (film.released) infoParts.push(film.released);
+      infoParts.push(`${film.appearances.length} characters`);
+      const summary = document.createElement("span");
+      summary.textContent = infoParts.join(" · ");
+      meta.appendChild(summary);
+
+      for (const app of film.appearances) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "selection-chip";
+        chip.textContent = app.character.name;
+        chip.addEventListener("click", () => {
+          highlightCharacter(app.character);
+        });
+        chips.appendChild(chip);
+      }
+
+      if (film.wiki) {
+        const link = document.createElement("a");
+        link.href = wikiUrl(film.wiki);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View on Marvel Movies Wiki ↗";
+        footer.appendChild(link);
+      }
+    }
+
+    selectionCard.append(meta, chips);
+    if (footer.childNodes.length > 0) {
+      selectionCard.appendChild(footer);
+    }
+    selectionCard.hidden = false;
+  }
 
   function dimAll(value) {
     films.forEach((film) => {
       film._dim = value;
+      film._active = false;
       film.characters.forEach((character) => {
         character._dim = value;
+        character._active = false;
       });
     });
   }
@@ -292,24 +530,33 @@ export async function loadNarrative(file) {
   function highlightCharacter(character) {
     dimAll(true);
     character._dim = false;
+    character._active = true;
     character.appearances.forEach((appearance) => {
       appearance.scene._dim = false;
     });
+    activeSelection = { type: "character", item: character };
     updateStyles();
+    renderSelectionCard();
   }
 
   function highlightFilm(film) {
     dimAll(true);
     film._dim = false;
+    film._active = true;
     film.characters.forEach((character) => {
       character._dim = false;
+      character._active = true;
     });
+    activeSelection = { type: "film", item: film };
     updateStyles();
+    renderSelectionCard();
   }
 
   function clearHighlight() {
     dimAll(false);
+    activeSelection = null;
     updateStyles();
+    renderSelectionCard();
     const searchInput = document.getElementById("character-search");
     if (searchInput) {
       searchInput.value = "";
@@ -327,35 +574,42 @@ export async function loadNarrative(file) {
   });
 
   function updateStyles() {
-    bodyLayer
+    const links = bodyLayer
       .selectAll("path.link")
-      .classed("dim", (d) => Boolean(d.character._dim));
+      .classed("dim", (d) => Boolean(d.character._dim))
+      .classed("active", (d) => Boolean(d.character._active));
+
+    // Raise active paths so glowing trajectories render cleanly on top.
+    links.filter((d) => Boolean(d.character._active)).raise();
 
     bodyLayer
       .selectAll("g.intro")
-      .attr(
-        "class",
-        (intro) =>
-          `intro s-${cssName(intro.character.mainseries)}${intro.character._dim ? " dim" : ""}`
-      );
+      .classed("dim", (intro) => Boolean(intro.character._dim))
+      .classed("active", (intro) => Boolean(intro.character._active));
 
     bodyLayer
       .selectAll("g.movie")
+      .classed("active", (film) => Boolean(film._active))
       .selectAll("rect")
       .classed("dim", (film) => Boolean(film._dim));
 
     bodyLayer
       .selectAll("g.movie")
       .selectAll("text")
-      .attr("class", function (film) {
-        const isOutline = d3.select(this).classed("outline");
-        return `${isOutline ? "outline" : ""}${film._dim ? (isOutline ? " dim" : "dim") : ""}`;
-      });
+      .classed("dim", (film) => Boolean(film._dim));
 
     bodyLayer
       .selectAll("g.movie")
-      .selectAll("circle")
-      .classed("dim", (appearance) => Boolean(appearance.character._dim));
+      .selectAll("circle.dot")
+      .classed("dim", (a) => Boolean(a.character._dim))
+      .classed("active", (a) => Boolean(a.character._active));
+
+    // Sync minimap highlight
+    const miniLinks = minimapLinksLayer
+      .selectAll("path.minimap-link")
+      .classed("dim", (d) => Boolean(d.character._dim))
+      .classed("active", (d) => Boolean(d.character._active));
+    miniLinks.filter((d) => Boolean(d.character._active)).raise();
   }
 
   function characterTooltipText(character) {
@@ -370,6 +624,7 @@ export async function loadNarrative(file) {
 
   function filmTooltipText(film) {
     const parts = [film.series];
+    if (isMixedCorpus) parts.push(isTvEntry(film) ? "Disney+" : "Film");
     if (film.phase) parts.push(`Phase ${film.phase}`);
     if (film.released) parts.push(film.released);
     const count = film.appearances.length;
@@ -386,6 +641,9 @@ export async function loadNarrative(file) {
       return;
     }
 
+    const totalH = Math.ceil(extentH + topOffset + 60);
+    const totalW = Math.ceil(extentW + 80);
+
     const bands = [];
     for (const scene of scenes) {
       const phase = scene.phase;
@@ -401,11 +659,6 @@ export async function loadNarrative(file) {
         });
       }
     }
-
-    if (bands.length === 0) return;
-
-    const totalH = Math.ceil(extentH + topOffset + 60);
-    const totalW = Math.ceil(extentW + 80);
 
     bands.forEach((band, i) => {
       const prev = bands[i - 1];
@@ -437,10 +690,127 @@ export async function loadNarrative(file) {
         .append("text")
         .attr("class", "phase-label")
         .attr("x", (left + right) / 2)
-        .attr("y", 19)
+        .attr("y", 18)
         .attr("text-anchor", "middle")
         .text(`Phase ${band.phase}`);
     });
+
+    // Subtle release-year ruler right beneath phase labels.
+    let lastYear = null;
+    let lastYearX = -Infinity;
+    for (const scene of scenes) {
+      if (!scene.released) continue;
+      const year = scene.released.slice(0, 4);
+      const cx = scene.x + scene.width / 2;
+      if (year !== lastYear && cx - lastYearX >= 48) {
+        phaseLayer
+          .append("text")
+          .attr("class", "year-label")
+          .attr("x", cx)
+          .attr("y", 35)
+          .attr("text-anchor", "middle")
+          .text(year);
+        lastYear = year;
+        lastYearX = cx;
+      }
+    }
+  }
+
+  function updateMinimapViewport() {
+    if (!containerEl || minimapDock.hidden || baseWidth <= 0) return;
+    const viewX = containerEl.scrollLeft / zoom;
+    const viewY = containerEl.scrollTop / zoom;
+    const viewW = Math.min(baseWidth, containerEl.clientWidth / zoom);
+    const viewH = Math.min(baseHeight, containerEl.clientHeight / zoom);
+    minimapViewport
+      .attr("x", Math.max(0, Math.min(baseWidth - viewW, viewX)))
+      .attr("y", Math.max(0, Math.min(baseHeight - viewH, viewY)))
+      .attr("width", Math.max(40, viewW))
+      .attr("height", Math.max(40, viewH));
+  }
+
+  function drawMinimap(layout, topOffset) {
+    if (!containerEl || !layout) {
+      minimapDock.hidden = true;
+      return;
+    }
+    minimapDock.hidden = false;
+    minimapSvg
+      .attr("viewBox", `0 0 ${baseWidth} ${baseHeight}`)
+      .attr("preserveAspectRatio", "none");
+
+    minimapScenesLayer
+      .selectAll("line.minimap-scene")
+      .data(layout.scenes())
+      .join("line")
+      .attr("class", "minimap-scene")
+      .attr("x1", (s) => s.x + s.width / 2)
+      .attr("x2", (s) => s.x + s.width / 2)
+      .attr("y1", (s) => s.y + topOffset)
+      .attr("y2", (s) => s.y + s.height + topOffset);
+
+    minimapLinksLayer
+      .attr("transform", `translate(0,${topOffset})`)
+      .selectAll("path.minimap-link")
+      .data(layout.links())
+      .join("path")
+      .attr("class", (d) => `minimap-link s-${cssName(d.character.mainseries)}`)
+      .attr("d", layout.link());
+
+    updateMinimapViewport();
+  }
+
+  // Minimap scrub interaction
+  let scrubbing = false;
+  function scrubMinimap(event) {
+    if (!containerEl) return;
+    const rect = minimapSvg.node().getBoundingClientRect();
+    const ratioX = Math.max(
+      0,
+      Math.min(1, (event.clientX - rect.left) / rect.width)
+    );
+    const ratioY = Math.max(
+      0,
+      Math.min(1, (event.clientY - rect.top) / rect.height)
+    );
+    const targetX = ratioX * baseWidth * zoom - containerEl.clientWidth / 2;
+    const targetY = ratioY * baseHeight * zoom - containerEl.clientHeight / 2;
+    containerEl.scrollLeft = Math.max(0, targetX);
+    containerEl.scrollTop = Math.max(0, targetY);
+  }
+
+  minimapDock.addEventListener("pointerdown", (event) => {
+    scrubbing = true;
+    minimapDock.setPointerCapture(event.pointerId);
+    scrubMinimap(event);
+  });
+  minimapDock.addEventListener("pointermove", (event) => {
+    if (scrubbing) scrubMinimap(event);
+  });
+  minimapDock.addEventListener("pointerup", () => {
+    scrubbing = false;
+  });
+  minimapDock.addEventListener("pointercancel", () => {
+    scrubbing = false;
+  });
+
+  if (containerEl) {
+    containerEl.addEventListener("scroll", updateMinimapViewport, {
+      passive: true,
+    });
+    window.addEventListener("resize", updateMinimapViewport);
+
+    // Ctrl/Cmd + wheel zoom
+    containerEl.addEventListener(
+      "wheel",
+      (event) => {
+        if (!event.ctrlKey && !event.metaKey) return;
+        event.preventDefault();
+        const factor = event.deltaY < 0 ? 1.12 : 0.89;
+        applyZoom(zoom * factor);
+      },
+      { passive: false }
+    );
   }
 
   function refreshCharacterDatalist() {
@@ -462,13 +832,19 @@ export async function loadNarrative(file) {
   function draw() {
     const filtered = filterDataset(rawData, { phaseFilter, minAppearances });
     films = wrangle(filtered);
+    activeSelection = null;
+    renderSelectionCard();
 
     bodyLayer.selectAll("*").remove();
     phaseLayer.selectAll("*").remove();
 
     if (films.length === 0) {
       lastLayout = null;
-      svg.attr("width", 500).attr("height", 120);
+      minimapDock.hidden = true;
+      baseWidth = 500;
+      baseHeight = 120;
+      svg.attr("viewBox", `0 0 ${baseWidth} ${baseHeight}`);
+      applyZoom(1);
       bodyLayer
         .attr("transform", "translate(0,0)")
         .append("text")
@@ -516,30 +892,35 @@ export async function loadNarrative(file) {
 
     const scenes = layout.scenes();
     const hasPhases = scenes.some((s) => Boolean(s.phase));
-    const topOffset = hasPhases ? 30 : 0;
+    const hasYears = scenes.some((s) => Boolean(s.released));
+    currentTopOffset = hasPhases ? 46 : hasYears ? 24 : 0;
 
     const [extentW, extentH] = layout.extent();
-    svg
-      .attr("width", Math.ceil(extentW + 80))
-      .attr("height", Math.ceil(extentH + topOffset + 60));
+    baseWidth = Math.ceil(extentW + 80);
+    baseHeight = Math.ceil(extentH + currentTopOffset + 60);
 
-    bodyLayer.attr("transform", `translate(0,${topOffset})`);
+    svg.attr("viewBox", `0 0 ${baseWidth} ${baseHeight}`);
+    applyZoom(zoom);
 
-    drawPhaseBands(scenes, extentW, extentH, topOffset);
+    bodyLayer.attr("transform", `translate(0,${currentTopOffset})`);
+
+    drawPhaseBands(scenes, extentW, extentH, currentTopOffset);
     drawLinks(bodyLayer, layout);
     drawIntros(bodyLayer, layout);
     drawMovies(bodyLayer, layout);
     drawAppearances(bodyLayer);
     drawCopyright(bodyLayer, layout);
+    drawMinimap(layout, currentTopOffset);
     refreshCharacterDatalist();
   }
 
   function drawLinks(root, layout) {
-    const links = root
+    const linksGroup = root.append("g").attr("class", "links-layer");
+    linksGroup
       .selectAll("path.link")
       .data(layout.links())
       .join("path")
-      .attr("class", (d) => `link${d.character._dim ? " dim" : ""}`)
+      .attr("class", (d) => `link s-${cssName(d.character.mainseries)}`)
       .attr("d", layout.link())
       .on("mouseenter", (event, link) => {
         const info = characterTooltipText(link.character);
@@ -551,12 +932,11 @@ export async function loadNarrative(file) {
         highlightCharacter(link.character);
         event.stopPropagation();
       });
-
-    return links;
   }
 
   function drawIntros(root, layout) {
-    const intros = root
+    const introsGroup = root.append("g").attr("class", "intros-layer");
+    const intros = introsGroup
       .selectAll("g.intro")
       .data(layout.introductions(), (intro) => intro.character.name)
       .join((enter) => {
@@ -576,16 +956,17 @@ export async function loadNarrative(file) {
           });
 
         g.append("rect")
-          .attr("y", -4)
+          .attr("y", -5)
           .attr("x", -4)
-          .attr("width", 4)
-          .attr("height", 8);
+          .attr("width", 3)
+          .attr("height", 10)
+          .attr("rx", 1.5);
 
         outlineText(g)
           .selectAll("text")
           .attr("text-anchor", "end")
           .attr("y", "4px")
-          .attr("x", "-8px");
+          .attr("x", "-9px");
 
         return g;
       });
@@ -593,8 +974,7 @@ export async function loadNarrative(file) {
     intros
       .attr(
         "class",
-        (intro) =>
-          `intro s-${cssName(intro.character.mainseries)}${intro.character._dim ? " dim" : ""}`
+        (intro) => `intro s-${cssName(intro.character.mainseries)}`
       )
       .attr(
         "transform",
@@ -605,7 +985,8 @@ export async function loadNarrative(file) {
   }
 
   function drawMovies(root, layout) {
-    const verticalPadding = 5;
+    const moviesGroup = root.append("g").attr("class", "movies-layer");
+    const verticalPadding = 6;
 
     const transform = (film) => {
       const x = Math.round(film.x) + 0.5;
@@ -613,7 +994,7 @@ export async function loadNarrative(file) {
       return `translate(${x},${y})`;
     };
 
-    const movies = root
+    const movies = moviesGroup
       .selectAll("g.movie")
       .data(layout.scenes(), (scene) => scene.name)
       .join((enter) => {
@@ -637,8 +1018,8 @@ export async function loadNarrative(file) {
         g.append("rect")
           .attr("x", 0)
           .attr("y", (scene) => scene.padding[0] - verticalPadding)
-          .attr("rx", 3)
-          .attr("ry", 3);
+          .attr("rx", movieWidth / 2)
+          .attr("ry", movieWidth / 2);
 
         return g;
       });
@@ -647,7 +1028,9 @@ export async function loadNarrative(file) {
       .attr(
         "class",
         (scene) =>
-          `movie s-${cssName(scene.series)}${scene.phase ? ` p${scene.phase}` : ""}`
+          `movie s-${cssName(scene.series)}${scene.phase ? ` p${scene.phase}` : ""}${
+            isMixedCorpus && isTvEntry(scene) ? " is-tv" : ""
+          }`
       )
       .attr("transform", transform);
 
@@ -658,16 +1041,9 @@ export async function loadNarrative(file) {
         "height",
         (film) =>
           film.height - film.padding[0] - film.padding[2] + 2 * verticalPadding
-      )
-      .attr("class", (film) => (film._dim ? "dim" : ""));
+      );
 
-    const text = movies.selectAll("text").attr("class", function (film) {
-      if (d3.select(this).classed("outline")) {
-        return `outline${film._dim ? " dim" : ""}`;
-      }
-      return film._dim ? "dim" : "";
-    });
-
+    const text = movies.selectAll("text");
     text
       .selectAll("tspan")
       .data((scene) => scene.title)
@@ -680,11 +1056,11 @@ export async function loadNarrative(file) {
   function drawAppearances(root) {
     root
       .selectAll("g.movie")
-      .selectAll("circle")
+      .selectAll("circle.dot")
       .data((scene) => scene.appearances)
       .join("circle")
-      .attr("r", 3)
-      .attr("class", (appearance) => (appearance.character._dim ? "dim" : ""))
+      .attr("r", 3.5)
+      .attr("class", (a) => `dot s-${cssName(a.character.mainseries)}`)
       .attr("cx", (appearance) => appearance.x)
       .attr("cy", (appearance) => appearance.y)
       .on("mouseenter", (event, appearance) => {
@@ -723,7 +1099,7 @@ export async function loadNarrative(file) {
       .text("By Andrew Brampton (bramp.net) · 2018–2026");
   }
 
-  // Populate phase filter select if dataset has phases.
+  // Phase filter dropdown
   const phaseSelect = document.getElementById("phase-filter");
   const phases = [
     ...new Set(rawData.films.map((f) => f.phase).filter(Boolean)),
@@ -763,6 +1139,29 @@ export async function loadNarrative(file) {
     });
   }
 
+  // Zoom controls
+  const zoomOutBtn = document.getElementById("zoom-out");
+  const zoomResetBtn = document.getElementById("zoom-reset");
+  const zoomInBtn = document.getElementById("zoom-in");
+  const zoomFitBtn = document.getElementById("zoom-fit");
+
+  if (zoomOutBtn) {
+    zoomOutBtn.addEventListener("click", () => applyZoom(zoom - 0.15));
+  }
+  if (zoomResetBtn) {
+    zoomResetBtn.addEventListener("click", () => applyZoom(1));
+  }
+  if (zoomInBtn) {
+    zoomInBtn.addEventListener("click", () => applyZoom(zoom + 0.15));
+  }
+  if (zoomFitBtn && containerEl) {
+    zoomFitBtn.addEventListener("click", () => {
+      const fitW = (containerEl.clientWidth - 24) / baseWidth;
+      applyZoom(Math.min(1, fitW));
+      containerEl.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+    });
+  }
+
   const searchInput = document.getElementById("character-search");
   if (searchInput) {
     searchInput.addEventListener("input", () => {
@@ -777,13 +1176,8 @@ export async function loadNarrative(file) {
         .find((c) => c.name.toLowerCase() === query);
       if (match) {
         highlightCharacter(match);
-        const scrollEl = document.getElementById("chart-container");
-        if (scrollEl && match.introduction) {
-          scrollEl.scrollTo({
-            left: Math.max(0, match.introduction.x - 240),
-            top: Math.max(0, match.introduction.y - 200),
-            behavior: "smooth",
-          });
+        if (match.introduction) {
+          scrollToPoint(match.introduction.x, match.introduction.y);
         }
       }
     });
@@ -797,6 +1191,7 @@ export async function loadNarrative(file) {
       minAppearances = 2;
       if (phaseSelect) phaseSelect.value = "all";
       if (minSelect) minSelect.value = "2";
+      if (zoom !== 1) applyZoom(1);
       if (needsRedraw) {
         draw();
       }

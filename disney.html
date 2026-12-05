@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <!-- Google Tag Manager -->
     <script>
@@ -61,6 +61,15 @@
         />
         <datalist id="character-list"></datalist>
         <button id="reset-highlight" type="button">Reset</button>
+        <div class="zoom-group" role="group" aria-label="Zoom controls">
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="zoom-reset" type="button" title="Reset zoom">100%</button>
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-fit" type="button" title="Fit width">Fit</button>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Switch theme">
+          ☀
+        </button>
       </div>
     </header>
     <div id="chart-container"></div>
