@@ -1,3 +1,4 @@
+import io
 import json
 from pathlib import Path
 
@@ -47,16 +48,135 @@ def test_parse_cast_filters_tba_headings_and_handles_himself() -> None:
     ]
 
 
+def test_parse_cast_handles_multiple_characters_per_actor() -> None:
+    cast_wikitext = "\n".join(
+        [
+            "*[[Benedict Cumberbatch]] as "
+            "[[Stephen Strange|Stephen Strange/Doctor Strange]] and [[Dormammu]]",
+            "*[[Paul Bettany]] as "
+            "[[Just A Rather Very Intelligent System|J.A.R.V.I.S.]]\u00a0and\u00a0[[Vision]]",
+            "*[[Clark Gregg]] as [[Phillip Coulson|Phil Coulson]], "
+            "[[Pachakutiq|Pachakutiq/Sarge]] and [[Phillip Coulson (LMD)|Phil Coulson LMD]]",
+        ]
+    )
+    parsed = fetch.parse_cast(cast_wikitext)
+    assert parsed == [
+        ("Doctor Strange", "Benedict Cumberbatch"),
+        ("Dormammu", "Benedict Cumberbatch"),
+        ("J.A.R.V.I.S.", "Paul Bettany"),
+        ("Vision", "Paul Bettany"),
+        ("Phil Coulson", "Clark Gregg"),
+        ("Sarge", "Clark Gregg"),
+        ("Phil Coulson LMD", "Clark Gregg"),
+    ]
+
+
+def test_parse_wiki_json_supports_v1_and_v2() -> None:
+    seen: list[str] = []
+    v2 = io.StringIO(
+        json.dumps(
+            {
+                "query": {
+                    "pages": [
+                        {
+                            "title": "Iron Man (film)",
+                            "revisions": [{"content": "==Cast==\n*A as [[Tony Stark]]\n==End=="}],
+                        }
+                    ]
+                }
+            }
+        )
+    )
+    fetch.parse_wiki_json(v2, lambda page: seen.append(fetch.get_page_content(page)))
+
+    v1 = io.StringIO(
+        json.dumps(
+            {
+                "query": {
+                    "pages": {
+                        "123": {
+                            "title": "Iron Man (film)",
+                            "revisions": [{"*": "==Cast==\n*A as [[Tony Stark]]\n==End=="}],
+                        }
+                    }
+                }
+            }
+        )
+    )
+    fetch.parse_wiki_json(v1, lambda page: seen.append(fetch.get_page_content(page)))
+    assert len(seen) == 2
+    assert seen[0] == seen[1]
+
+
+def test_get_page_content_raises_on_missing_page() -> None:
+    with pytest.raises(ValueError, match="Wiki page not found"):
+        fetch.get_page_content({"title": "Missing Film", "missing": True})
+
+
 def test_fix_character_renames_and_stan_lee() -> None:
     assert fetch.fix_character("Tony Stark", "Robert Downey Jr.") == (
         "Iron Man",
         "Robert Downey Jr.",
     )
+    assert fetch.fix_character("Bruce Banner", "Mark Ruffalo") == ("Hulk", "Mark Ruffalo")
+    assert fetch.fix_character("Rescue", "Gwyneth Paltrow") == ("Pepper Potts", "Gwyneth Paltrow")
     assert fetch.fix_character("Security Guard", "Stan Lee") == ("Stan Lee", "Stan Lee")
     assert fetch.fix_character("Nick Fury", "Samuel L. Jackson") == (
         "Nick Fury",
         "Samuel L. Jackson",
     )
+
+
+def test_build_json_data_filters_and_sorts() -> None:
+    films_index = [
+        {"Name": "Iron Man (film)", "Series": "Iron Man", "Phase": "1", "Released": "2008-05-02"},
+        {
+            "Name": "The Avengers (film)",
+            "Series": "Avengers",
+            "Phase": "1",
+            "Released": "2012-05-04",
+        },
+    ]
+    chars: fetch.CharacterMap = {}
+    fetch.parse_film(
+        {
+            "title": "Iron Man (film)",
+            "revisions": [
+                {
+                    "content": (
+                        "==Cast==\n"
+                        "*[[Robert Downey Jr.]] as [[Tony Stark]]\n"
+                        "*[[Jeff Bridges]] as [[Obadiah Stane]]\n"
+                        "==Production=="
+                    )
+                }
+            ],
+        },
+        chars,
+    )
+    fetch.parse_film(
+        {
+            "title": "The Avengers (film)",
+            "revisions": [
+                {
+                    "content": (
+                        "==Cast==\n"
+                        "*[[Robert Downey Jr.]] as [[Anthony Stark|Tony Stark]]/[[Iron Man]]\n"
+                        "==Production=="
+                    )
+                }
+            ],
+        },
+        chars,
+    )
+
+    data = fetch.build_json_data("film", films_index, chars)
+    assert data["characters"] == [
+        {"name": "Iron Man", "films": 2, "series": 2, "mainseries": "Iron Man"}
+    ]
+    assert [f["name"] for f in data["films"]] == ["Iron Man", "The Avengers"]
+    assert data["films"][0]["characters"] == ["Iron Man"]
+    assert data["films"][1]["characters"] == ["Iron Man"]
 
 
 def test_film_title_helpers() -> None:

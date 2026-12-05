@@ -15,14 +15,13 @@ from collections import defaultdict
 from collections.abc import Callable
 from typing import IO, Any
 
-from sortedcontainers import SortedSet
-
-WIKI = "http://marvel-movies.wikia.com/api.php?"
+WIKI = "https://marvel-movies.fandom.com/api.php?"
+USER_AGENT = "bramp-mcu-timeline/1.0 (https://github.com/bramp/mcu)"
 
 # Fields in the CSV
 NAME_FIELD = "Name"
 
-# Rename characters (to a cannonical name)
+# Rename characters (to a canonical name)
 CHARACTER_RENAMES = {
     "Thor Odinson": "Thor",
     "Loki Laufeyson": "Loki",
@@ -30,9 +29,13 @@ CHARACTER_RENAMES = {
     "Iron Patriot": "War Machine",
     "Dr. Strange": "Doctor Strange",
     "Tony Stark": "Iron Man",
+    "Steve Rogers": "Captain America",
+    "Natalia Romanoff": "Black Widow",
+    "Natasha Romanoff": "Black Widow",
     "Clint Barton": "Hawkeye",
     "Drax the Destroyer": "Drax",
     "The Hulk": "Hulk",
+    "Bruce Banner": "Hulk",
     "Bucky Barnes": "Winter Soldier",
     "White Wolf": "Winter Soldier",
     "Professor Erik Selvig": "Erik Selvig",
@@ -40,34 +43,47 @@ CHARACTER_RENAMES = {
     "Pietro Maximoff": "Quicksilver",
     'Thaddeus "Thunderbolt" Ross': "Thaddeus Ross",
     "Hope van Dyne": "Wasp",
+    "Rescue": "Pepper Potts",
+    "Stonekeeper": "Red Skull",
+    '"Scrapper 142"': "Valkyrie",
     # Shield
+    "Skye": "Daisy Johnson",
     "Quake": "Daisy Johnson",
     "Alphonso Mackenzie": 'Alphonso "Mack" Mackenzie',
     "Slingshot": "Yo-Yo",  # Elena "Yo-Yo" Rodriguez/Slingshot
     # Netflix
     'Franklin "Foggy" Nelson': "Foggy Nelson",
+    "Punisher": "The Punisher",
+    "The Kingpin": "Kingpin",
 }
 
 MAINSERIES_RENAME = {
     "Stan Lee": "Avengers",
     "F.R.I.D.A.Y.": "Iron Man",
     "Doctor Strange": "Doctor Strange",
+    "Wong": "Doctor Strange",
     "Black Panther": "Black Panther",
     "Ayo": "Black Panther",
     "T'Chaka": "Black Panther",
+    "M'Baku": "Black Panther",
+    "Okoye": "Black Panther",
     "Vision": "Avengers",
     "Scarlet Witch": "Avengers",
     "Quicksilver": "Avengers",
     "Ant-Man": "Ant-Man",
     "Hulk": "Hulk",
+    "Thaddeus Ross": "Hulk",
     "The Collector": "Guardians of the Galaxy",
     "Carina": "Guardians of the Galaxy",
     "Captain America": "Captain America",
+    "Red Skull": "Captain America",
     "Iron Man": "Iron Man",
     "Mantis": "Guardians of the Galaxy",
     "Spider-Man": "Spider-Man",
+    "Ned Leeds": "Spider-Man",
     "Shuri": "Black Panther",
     "Thor": "Thor",
+    "Valkyrie": "Thor",
 }
 
 # Extra info to add to the films
@@ -103,15 +119,18 @@ def eprint(*args: Any, **kwargs: Any) -> None:
 
 
 def fetch(name: str, url: str) -> IO[str]:
-    filename = "cache/" + name
+    os.makedirs("cache", exist_ok=True)
+    safe_name = name.replace("/", "_")
+    filename = os.path.join("cache", safe_name)
     try:
-        return open(filename)
+        return open(filename, encoding="utf-8")
     except FileNotFoundError:
-        with urllib.request.urlopen(url) as r:
-            with open(filename, "w") as f:
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req) as r:
+            with open(filename, "w", encoding="utf-8") as f:
                 f.write(r.read().decode("utf-8"))
-            time.sleep(1)
-    return open(filename)
+            time.sleep(0.5)
+    return open(filename, encoding="utf-8")
 
 
 def fetch_wiki_json(title: str) -> IO[str]:
@@ -127,10 +146,21 @@ def fetch_wiki_json(title: str) -> IO[str]:
     return fetch(title, WIKI + params)
 
 
+def get_page_content(page: dict[str, Any]) -> str:
+    if page.get("missing"):
+        raise ValueError(f"Wiki page not found: {page.get('title')!r}")
+    rev: dict[str, Any] = page["revisions"][0]
+    content = rev.get("content") if "content" in rev else rev.get("*")
+    if not isinstance(content, str):
+        raise ValueError(f"Missing revision content for {page.get('title')!r}")
+    return content
+
+
 def parse_wiki_json(r: IO[str], parser: Callable[[dict[str, Any]], None]) -> None:
     data = json.loads(r.read())
     pages = data["query"]["pages"]
-    for _id, page in pages.items():
+    page_list = pages.values() if isinstance(pages, dict) else pages
+    for page in page_list:
         parser(page)
 
 
@@ -189,6 +219,13 @@ def is_heading(character: str) -> bool:
     return character.startswith("=")
 
 
+def split_character_roles(character_field: str) -> list[str]:
+    """Split lines where one actor plays multiple linked characters (e.g. '[[A]] and [[B]]')."""
+    # Split on ', ' or ' and ' only before another wiki link (keeping '[[A]]/[[B]]' intact)
+    parts = re.split(r"(?:\s*,\s*|\s+and\s+)(?=\[\[)", character_field)
+    return [part.strip() for part in parts if part.strip()]
+
+
 def parse_cast(cast: str) -> list[tuple[str, str]]:
     actors: list[tuple[str, str]] = []
     for line in cast.splitlines():
@@ -196,38 +233,45 @@ def parse_cast(cast: str) -> list[tuple[str, str]]:
         if line == "":
             continue
 
-        m = re.match(r"(.+)\s+as\s+(.+)", line)
+        m = re.match(r"(.+?)\s+as\s+(.+)", line)
         if m:
-            actor = m.group(1)
-            character = m.group(2)
+            actor_raw = m.group(1)
+            character_raw = m.group(2)
         else:
-            actor = character = line
+            actor_raw = character_raw = line
 
-        actor = parse_wiki_link(actor)
-        character = parse_wiki_link(character)
+        actor = parse_wiki_link(actor_raw)
 
-        # Filter out matches we don't know
-        if is_tba(character):
-            continue
+        for role in split_character_roles(character_raw):
+            character = parse_wiki_link(role)
 
-        if is_heading(character):
-            continue
+            # Filter out matches we don't know
+            if is_tba(character):
+                continue
 
-        if character.lower().startswith(("himself", "herself")):
-            character = actor
+            if is_heading(character):
+                continue
 
-        actors.append((character, actor))
+            if character.lower().startswith(("himself", "herself")):
+                character = actor
+
+            actors.append((character, actor))
     return actors
 
 
-def parse_tv(page: dict[str, Any]) -> None:
+Appearance = tuple[str, int | None]
+CharacterMap = dict[str, set[Appearance]]
+
+
+def parse_tv(page: dict[str, Any], characters_map: CharacterMap | None = None) -> None:
+    target = characters if characters_map is None else characters_map
     title = page["title"]
-    content = page["revisions"][0]["*"]
+    content = get_page_content(page)
 
     # Find the cast section ==Cast==
     cast = between(content, r"==\s*Cast\s*==\n", r"\n==[^=]")
     if cast is None:
-        raise Exception("failed to find cast in " + title)
+        raise ValueError("failed to find cast in " + title)
 
     season = 1
     while True:
@@ -237,13 +281,13 @@ def parse_tv(page: dict[str, Any]) -> None:
             if season == 1:
                 for character, actor in parse_cast(cast):
                     character, actor = fix_character(character, actor)
-                    characters[character].add((title, season))
+                    target.setdefault(character, set()).add((title, season))
 
             break
 
         for character, actor in parse_cast(season_cast):
             character, actor = fix_character(character, actor)
-            characters[character].add((title, season))
+            target.setdefault(character, set()).add((title, season))
 
         season += 1
 
@@ -258,16 +302,17 @@ def fix_character(character: str, actor: str) -> tuple[str, str]:
     return character, actor
 
 
-def parse_film(page: dict[str, Any]) -> None:
+def parse_film(page: dict[str, Any], characters_map: CharacterMap | None = None) -> None:
+    target = characters if characters_map is None else characters_map
     title = page["title"]
-    content = page["revisions"][0]["*"]
+    content = get_page_content(page)
     cast = between(content, r"==\s*Cast\s*==\n", r"==")
     if cast is None:
-        raise Exception("failed to find cast in " + title)
+        raise ValueError("failed to find cast in " + title)
 
     for character, actor in parse_cast(cast):
         character, actor = fix_character(character, actor)
-        characters[character].add((title, None))
+        target.setdefault(character, set()).add((title, None))
 
 
 def tryInt(s: str) -> bool:
@@ -285,12 +330,6 @@ def get(d: dict[str, Any], keys: list[str]) -> Any:
     return None
 
 
-def set_default(obj: Any) -> Any:
-    if isinstance(obj, SortedSet):
-        return list(obj)
-    raise TypeError
-
-
 def filmTitle(film: str) -> str:
     film = film.replace(" (film)", "")
     film = film.replace(" (Netflix series)", "")
@@ -305,15 +344,15 @@ def filmSeasonTitle(film: str, season: int | None) -> str:
     return film
 
 
-def output_json(
+def build_json_data(
     corpus: str,
     films_index: list[dict[str, str]],
-    characters: defaultdict[str, Any],
-) -> None:
+    characters_map: CharacterMap,
+) -> dict[str, Any]:
     json_films_by_title: dict[str, dict[str, Any]] = {}
 
-    for _character, films in characters.items():
-        for wiki_title, season in films:
+    for _character, films in characters_map.items():
+        for wiki_title, season in sorted(films, key=lambda x: (x[0], x[1] or 0)):
             title = filmTitle(wiki_title)
             long_title = filmSeasonTitle(wiki_title, season)
             if long_title in json_films_by_title:
@@ -330,9 +369,9 @@ def output_json(
                 json_film["season"] = season
 
             # Find the movie in the film_index
-            f = next(f for f in films_index if f[NAME_FIELD] == wiki_title)
+            f = next((f for f in films_index if f[NAME_FIELD] == wiki_title), None)
             if not f:
-                raise Exception("failed to find film " + wiki_title)
+                raise ValueError("failed to find film " + wiki_title)
 
             # Adds additional information, such as order, series, etc
             for key, value in f.items():
@@ -349,7 +388,7 @@ def output_json(
             json_films_by_title[long_title] = json_film
 
     json_characters: list[dict[str, Any]] = []
-    for character, films in characters.items():
+    for character, films in characters_map.items():
         series_counts: defaultdict[str, int] = defaultdict(int)
 
         # Which series is this character in
@@ -364,7 +403,7 @@ def output_json(
             # Skip characters who don't cross series
             # TODO Filter this client side
             if len(series) <= 1:
-                eprint(f"discarding {character} from {films}")
+                eprint(f"discarding {character} from {sorted(films)}")
                 continue
 
             # If Avengers is #1 make sure there isn't a more specific movie with an equal score
@@ -378,7 +417,7 @@ def output_json(
         else:
             # Skip characters who aren't in more than one season
             if len(films) <= 1:
-                eprint(f"discarding {character} from {films}")
+                eprint(f"discarding {character} from {sorted(films)}")
                 continue
 
             # If The Defenders is #1 make sure there isn't a more specific show with an equal score
@@ -393,25 +432,31 @@ def output_json(
                 "mainseries": mainseries,  # The main series they are associated with.
             }
         )
-        for film, season in films:
+        for film, season in sorted(films, key=lambda x: (x[0], x[1] or 0)):
             title = filmSeasonTitle(film, season)
             json_films_by_title[title]["characters"].append(character)
 
-    # TODO Sort this data, so its easier to diff changes in the output.
     json_characters = sorted(json_characters, key=lambda character: character["name"])
     json_films = sorted(
         json_films_by_title.values(), key=lambda film: get(film, ["released", "name"])
     )
 
-    data = {
+    return {
         "characters": json_characters,
         "films": json_films,
     }
 
-    print(json.dumps(data, default=set_default, indent="\t"))
+
+def output_json(
+    corpus: str,
+    films_index: list[dict[str, str]],
+    characters_map: CharacterMap,
+) -> None:
+    data = build_json_data(corpus, films_index, characters_map)
+    print(json.dumps(data, indent="\t"))
 
 
-characters: defaultdict[str, Any] = defaultdict(SortedSet)  # Global var
+characters: CharacterMap = {}
 
 
 def main() -> None:
@@ -421,7 +466,7 @@ def main() -> None:
 
     filename = sys.argv[1]
     films: list[dict[str, str]] = []
-    with open(filename) as f:
+    with open(filename, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             films.append(row)
 
@@ -431,18 +476,17 @@ def main() -> None:
     elif corpus in ("abc", "netflix"):
         parser = parse_tv
     else:
-        raise Exception(f"Invalid corpus {corpus}")
+        raise ValueError(f"Invalid corpus {corpus}")
 
+    characters.clear()
     for film in films:
         with fetch_wiki_json(film[NAME_FIELD]) as page:
             parse_wiki_json(page, parser)
 
     if corpus == "film":
-        characters["Doctor Strange"].add(("Doctor Strange (film)", None))  # TODO Fix this
-
-        # Ensure Stan Lee is in all the movies
+        # Ensure Stan Lee is in all the movies (Phases 1-3 through Avengers: Endgame)
         for film in films:
-            characters["Stan Lee"].add((film["Name"], None))
+            characters.setdefault("Stan Lee", set()).add((film["Name"], None))
 
     output_json(corpus, films, characters)
 

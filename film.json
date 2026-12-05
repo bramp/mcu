@@ -1,6 +1,18 @@
 {
 	"characters": [
 		{
+			"name": "Alexander Pierce",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Ancient One",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Doctor Strange"
+		},
+		{
 			"name": "Ant-Man",
 			"films": 4,
 			"series": 3,
@@ -8,8 +20,8 @@
 		},
 		{
 			"name": "Ayo",
-			"films": 3,
-			"series": 3,
+			"films": 2,
+			"series": 2,
 			"mainseries": "Black Panther"
 		},
 		{
@@ -26,9 +38,15 @@
 		},
 		{
 			"name": "Black Widow",
-			"films": 7,
-			"series": 3,
+			"films": 8,
+			"series": 4,
 			"mainseries": "Avengers"
+		},
+		{
+			"name": "Brock Rumlow",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain America"
 		},
 		{
 			"name": "Cameron Klein",
@@ -38,8 +56,8 @@
 		},
 		{
 			"name": "Captain America",
-			"films": 10,
-			"series": 5,
+			"films": 11,
+			"series": 6,
 			"mainseries": "Captain America"
 		},
 		{
@@ -98,7 +116,7 @@
 		},
 		{
 			"name": "F.R.I.D.A.Y.",
-			"films": 4,
+			"films": 5,
 			"series": 3,
 			"mainseries": "Iron Man"
 		},
@@ -107,6 +125,12 @@
 			"films": 6,
 			"series": 3,
 			"mainseries": "Avengers"
+		},
+		{
+			"name": "Frigga",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Thor"
 		},
 		{
 			"name": "Gamora",
@@ -125,6 +149,12 @@
 			"films": 4,
 			"series": 2,
 			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Hank Pym",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Ant-Man"
 		},
 		{
 			"name": "Happy Hogan",
@@ -158,14 +188,14 @@
 		},
 		{
 			"name": "Howard Stark",
-			"films": 5,
-			"series": 3,
+			"films": 6,
+			"series": 4,
 			"mainseries": "Iron Man"
 		},
 		{
 			"name": "Hulk",
-			"films": 6,
-			"series": 3,
+			"films": 8,
+			"series": 5,
 			"mainseries": "Hulk"
 		},
 		{
@@ -176,21 +206,45 @@
 		},
 		{
 			"name": "J.A.R.V.I.S.",
-			"films": 4,
+			"films": 5,
 			"series": 2,
 			"mainseries": "Iron Man"
 		},
 		{
-			"name": "Jasper Sitwell",
+			"name": "Jack Rollins",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Jane Foster",
 			"films": 3,
-			"series": 3,
+			"series": 2,
 			"mainseries": "Thor"
+		},
+		{
+			"name": "Janet van Dyne",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Ant-Man"
+		},
+		{
+			"name": "Jasper Sitwell",
+			"films": 4,
+			"series": 3,
+			"mainseries": "Avengers"
 		},
 		{
 			"name": "Korath the Pursuer",
 			"films": 2,
 			"series": 2,
 			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Korg",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Thor"
 		},
 		{
 			"name": "Loki",
@@ -200,7 +254,7 @@
 		},
 		{
 			"name": "M'Baku",
-			"films": 2,
+			"films": 3,
 			"series": 2,
 			"mainseries": "Black Panther"
 		},
@@ -212,14 +266,14 @@
 		},
 		{
 			"name": "Maria Hill",
-			"films": 4,
+			"films": 5,
 			"series": 2,
 			"mainseries": "Avengers"
 		},
 		{
 			"name": "May Parker",
-			"films": 2,
-			"series": 2,
+			"films": 3,
+			"series": 3,
 			"mainseries": "Spider-Man"
 		},
 		{
@@ -230,7 +284,7 @@
 		},
 		{
 			"name": "Ned Leeds",
-			"films": 2,
+			"films": 3,
 			"series": 2,
 			"mainseries": "Spider-Man"
 		},
@@ -242,7 +296,7 @@
 		},
 		{
 			"name": "Okoye",
-			"films": 2,
+			"films": 3,
 			"series": 2,
 			"mainseries": "Black Panther"
 		},
@@ -254,7 +308,7 @@
 		},
 		{
 			"name": "Peggy Carter",
-			"films": 4,
+			"films": 5,
 			"series": 3,
 			"mainseries": "Captain America"
 		},
@@ -277,8 +331,14 @@
 			"mainseries": "Avengers"
 		},
 		{
-			"name": "Red Skull",
+			"name": "Ramonda",
 			"films": 2,
+			"series": 2,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "Red Skull",
+			"films": 3,
 			"series": 2,
 			"mainseries": "Captain America"
 		},
@@ -287,6 +347,12 @@
 			"films": 4,
 			"series": 2,
 			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Roger Harrington",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Spider-Man"
 		},
 		{
 			"name": "Ronan the Accuser",
@@ -344,7 +410,7 @@
 		},
 		{
 			"name": "Thaddeus Ross",
-			"films": 3,
+			"films": 4,
 			"series": 3,
 			"mainseries": "Hulk"
 		},
@@ -391,15 +457,21 @@
 			"mainseries": "Black Panther"
 		},
 		{
+			"name": "Valkyrie",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Thor"
+		},
+		{
 			"name": "Vision",
-			"films": 4,
+			"films": 3,
 			"series": 2,
 			"mainseries": "Avengers"
 		},
 		{
 			"name": "War Machine",
-			"films": 7,
-			"series": 3,
+			"films": 8,
+			"series": 4,
 			"mainseries": "Iron Man"
 		},
 		{
@@ -416,7 +488,7 @@
 		},
 		{
 			"name": "Wong",
-			"films": 2,
+			"films": 3,
 			"series": 2,
 			"mainseries": "Doctor Strange"
 		}
@@ -447,7 +519,8 @@
 				"Iron Man",
 				"Stan Lee",
 				"Hulk",
-				"Thaddeus Ross"
+				"Thaddeus Ross",
+				"Roger Harrington"
 			],
 			"series": "Hulk",
 			"phase": 1,
@@ -482,8 +555,10 @@
 				"Stan Lee",
 				"Thor",
 				"Loki",
+				"Jane Foster",
 				"Erik Selvig",
 				"Heimdall",
+				"Frigga",
 				"Jasper Sitwell",
 				"Hawkeye"
 			],
@@ -546,6 +621,7 @@
 				"Happy Hogan",
 				"J.A.R.V.I.S.",
 				"Stan Lee",
+				"Hulk",
 				"Pat Kiernan",
 				"Thomas Roberts",
 				"Harley Keener"
@@ -561,8 +637,10 @@
 				"Stan Lee",
 				"Thor",
 				"Loki",
+				"Jane Foster",
 				"Erik Selvig",
 				"Heimdall",
+				"Frigga",
 				"Captain America",
 				"The Collector",
 				"Carina"
@@ -586,6 +664,9 @@
 				"Maria Hill",
 				"Hawley",
 				"Falcon",
+				"Alexander Pierce",
+				"Brock Rumlow",
+				"Jack Rollins",
 				"Cameron Klein",
 				"Baron Wolfgang von Strucker",
 				"Scarlet Witch",
@@ -606,13 +687,13 @@
 				"The Collector",
 				"Carina",
 				"Star-Lord",
+				"Gamora",
 				"Drax",
 				"Groot",
 				"Rocket",
-				"Gamora",
 				"Ronan the Accuser",
-				"Korath the Pursuer",
-				"Nebula"
+				"Nebula",
+				"Korath the Pursuer"
 			],
 			"series": "Guardians of the Galaxy",
 			"phase": 2,
@@ -624,6 +705,7 @@
 			"characters": [
 				"Iron Man",
 				"War Machine",
+				"J.A.R.V.I.S.",
 				"Nick Fury",
 				"Stan Lee",
 				"Hulk",
@@ -661,8 +743,10 @@
 				"Peggy Carter",
 				"Falcon",
 				"Ant-Man",
+				"Hank Pym",
 				"Wasp",
-				"Cassie Lang"
+				"Cassie Lang",
+				"Janet van Dyne"
 			],
 			"series": "Ant-Man",
 			"phase": 2,
@@ -704,8 +788,9 @@
 				"Stan Lee",
 				"Thor",
 				"Pat Kiernan",
+				"Doctor Strange",
 				"Wong",
-				"Doctor Strange"
+				"Ancient One"
 			],
 			"series": "Doctor Strange",
 			"phase": 3,
@@ -717,10 +802,10 @@
 			"characters": [
 				"Stan Lee",
 				"Star-Lord",
+				"Gamora",
 				"Drax",
 				"Groot",
 				"Rocket",
-				"Gamora",
 				"Nebula",
 				"Mantis",
 				"Grandmaster"
@@ -737,6 +822,7 @@
 				"Pepper Potts",
 				"Happy Hogan",
 				"Stan Lee",
+				"Roger Harrington",
 				"Captain America",
 				"F.R.I.D.A.Y.",
 				"Spider-Man",
@@ -759,8 +845,10 @@
 				"Thor",
 				"Loki",
 				"Heimdall",
+				"Doctor Strange",
 				"Grandmaster",
-				"Doctor Strange"
+				"Valkyrie",
+				"Korg"
 			],
 			"series": "Thor",
 			"phase": 3,
@@ -779,7 +867,8 @@
 				"Ayo",
 				"Okoye",
 				"Shuri",
-				"M'Baku"
+				"M'Baku",
+				"Ramonda"
 			],
 			"series": "Black Panther",
 			"phase": 3,
@@ -809,23 +898,22 @@
 				"Falcon",
 				"Scarlet Witch",
 				"Star-Lord",
+				"Gamora",
 				"Drax",
 				"Groot",
 				"Rocket",
-				"Gamora",
 				"Nebula",
 				"Vision",
 				"F.R.I.D.A.Y.",
 				"Black Panther",
 				"Spider-Man",
-				"Ayo",
+				"Doctor Strange",
 				"Wong",
 				"Mantis",
 				"Ned Leeds",
 				"Cindy Moon",
 				"Sally Avril",
 				"Tiny McKeever",
-				"Doctor Strange",
 				"Okoye",
 				"Shuri",
 				"M'Baku"
@@ -840,8 +928,10 @@
 			"characters": [
 				"Stan Lee",
 				"Ant-Man",
+				"Hank Pym",
 				"Wasp",
-				"Cassie Lang"
+				"Cassie Lang",
+				"Janet van Dyne"
 			],
 			"series": "Ant-Man",
 			"phase": 3,
@@ -851,9 +941,13 @@
 			"name": "Captain Marvel",
 			"wiki": "Captain Marvel (film)",
 			"characters": [
+				"War Machine",
 				"Phil Coulson",
 				"Nick Fury",
 				"Stan Lee",
+				"Hulk",
+				"Black Widow",
+				"Captain America",
 				"Ronan the Accuser",
 				"Korath the Pursuer",
 				"Captain Marvel"
@@ -871,33 +965,55 @@
 				"Pepper Potts",
 				"Happy Hogan",
 				"Nick Fury",
+				"Howard Stark",
 				"Stan Lee",
 				"Hulk",
+				"Thaddeus Ross",
 				"Black Widow",
 				"Thor",
 				"Loki",
+				"Jane Foster",
+				"Frigga",
+				"Jasper Sitwell",
 				"Hawkeye",
 				"Captain America",
+				"Red Skull",
 				"Winter Soldier",
+				"Peggy Carter",
+				"Maria Hill",
 				"Thanos",
 				"Harley Keener",
 				"Falcon",
+				"Alexander Pierce",
+				"Brock Rumlow",
+				"Jack Rollins",
 				"Scarlet Witch",
 				"Star-Lord",
+				"Gamora",
 				"Drax",
 				"Groot",
 				"Rocket",
-				"Gamora",
 				"Nebula",
-				"Vision",
+				"F.R.I.D.A.Y.",
 				"Ant-Man",
+				"Hank Pym",
 				"Wasp",
 				"Cassie Lang",
+				"Janet van Dyne",
 				"Black Panther",
 				"Spider-Man",
-				"Mantis",
+				"May Parker",
 				"Doctor Strange",
+				"Wong",
+				"Ancient One",
+				"Mantis",
+				"Ned Leeds",
+				"Valkyrie",
+				"Korg",
+				"Okoye",
 				"Shuri",
+				"M'Baku",
+				"Ramonda",
 				"Captain Marvel"
 			],
 			"series": "Avengers",

@@ -44,15 +44,21 @@
 		},
 		{
 			"name": "Daisy Johnson",
-			"films": 6,
+			"films": 7,
 			"series": 1,
 			"mainseries": "Agents of S.H.I.E.L.D."
 		},
 		{
 			"name": "Daniel Sousa",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Agent Carter"
+		},
+		{
+			"name": "Davis",
 			"films": 2,
 			"series": 1,
-			"mainseries": "Agent Carter"
+			"mainseries": "Agents of S.H.I.E.L.D."
 		},
 		{
 			"name": "Deke Shaw",
@@ -79,6 +85,18 @@
 			"mainseries": "Agent Carter"
 		},
 		{
+			"name": "Enoch",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Agents of S.H.I.E.L.D."
+		},
+		{
+			"name": "Flint",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Agents of S.H.I.E.L.D."
+		},
+		{
 			"name": "Glenn Talbot",
 			"films": 4,
 			"series": 1,
@@ -86,7 +104,7 @@
 		},
 		{
 			"name": "Grant Ward",
-			"films": 2,
+			"films": 3,
 			"series": 1,
 			"mainseries": "Agents of S.H.I.E.L.D."
 		},
@@ -127,6 +145,12 @@
 			"mainseries": "Agents of S.H.I.E.L.D."
 		},
 		{
+			"name": "Malachi",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Agents of S.H.I.E.L.D."
+		},
+		{
 			"name": "Maria Hill",
 			"films": 2,
 			"series": 1,
@@ -152,7 +176,19 @@
 		},
 		{
 			"name": "Phil Coulson",
-			"films": 5,
+			"films": 6,
+			"series": 1,
+			"mainseries": "Agents of S.H.I.E.L.D."
+		},
+		{
+			"name": "Phil Coulson LMD",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Agents of S.H.I.E.L.D."
+		},
+		{
+			"name": "Piper",
+			"films": 3,
 			"series": 1,
 			"mainseries": "Agents of S.H.I.E.L.D."
 		},
@@ -205,6 +241,7 @@
 			"wiki": "Agents of S.H.I.E.L.D.",
 			"characters": [
 				"Phil Coulson",
+				"Daisy Johnson",
 				"Grant Ward",
 				"Melinda May",
 				"Leo Fitz",
@@ -228,6 +265,7 @@
 			"wiki": "Agents of S.H.I.E.L.D.",
 			"characters": [
 				"Phil Coulson",
+				"Daisy Johnson",
 				"Grant Ward",
 				"Melinda May",
 				"Leo Fitz",
@@ -240,7 +278,6 @@
 				"Maria Hill",
 				"Donnie Gill",
 				"Sif",
-				"Daisy Johnson",
 				"Lance Hunter",
 				"Mockingbird",
 				"Alphonso \"Mack\" Mackenzie",
@@ -254,13 +291,13 @@
 		},
 		{
 			"name": "Agent Carter (Season 1)",
-			"wiki": "Agent Carter",
+			"wiki": "Agent Carter (TV series)",
 			"characters": [
 				"Stan Lee",
 				"Peggy Carter",
 				"Timothy \"Dum Dum\" Dugan",
-				"Edwin Jarvis",
 				"Daniel Sousa",
+				"Edwin Jarvis",
 				"Jack Thompson",
 				"Angie Martinelli",
 				"Howard Stark",
@@ -277,11 +314,12 @@
 			"wiki": "Agents of S.H.I.E.L.D.",
 			"characters": [
 				"Phil Coulson",
+				"Daisy Johnson",
+				"Grant Ward",
 				"Melinda May",
 				"Leo Fitz",
 				"Jemma Simmons",
 				"Glenn Talbot",
-				"Daisy Johnson",
 				"Lance Hunter",
 				"Mockingbird",
 				"Alphonso \"Mack\" Mackenzie",
@@ -295,11 +333,11 @@
 		},
 		{
 			"name": "Agent Carter (Season 2)",
-			"wiki": "Agent Carter",
+			"wiki": "Agent Carter (TV series)",
 			"characters": [
 				"Peggy Carter",
-				"Edwin Jarvis",
 				"Daniel Sousa",
+				"Edwin Jarvis",
 				"Jack Thompson",
 				"Angie Martinelli",
 				"Howard Stark",
@@ -316,15 +354,17 @@
 			"wiki": "Agents of S.H.I.E.L.D.",
 			"characters": [
 				"Phil Coulson",
+				"Daisy Johnson",
 				"Melinda May",
 				"Leo Fitz",
 				"Jemma Simmons",
 				"Glenn Talbot",
-				"Daisy Johnson",
 				"Alphonso \"Mack\" Mackenzie",
 				"Yo-Yo",
 				"AIDA",
-				"The Superior"
+				"Davis",
+				"The Superior",
+				"Piper"
 			],
 			"series": "Agents of S.H.I.E.L.D.",
 			"season": 4,
@@ -343,16 +383,17 @@
 			"wiki": "Agents of S.H.I.E.L.D.",
 			"characters": [
 				"Phil Coulson",
+				"Daisy Johnson",
 				"Melinda May",
 				"Leo Fitz",
 				"Jemma Simmons",
-				"Daisy Johnson",
 				"Lance Hunter",
 				"Alphonso \"Mack\" Mackenzie",
 				"Absorbing Man",
 				"Yo-Yo",
 				"The Superior",
-				"Deke Shaw"
+				"Deke Shaw",
+				"Flint"
 			],
 			"series": "Agents of S.H.I.E.L.D.",
 			"season": 5,
@@ -362,13 +403,20 @@
 			"name": "Agents of S.H.I.E.L.D. (Season 6)",
 			"wiki": "Agents of S.H.I.E.L.D.",
 			"characters": [
+				"Phil Coulson",
+				"Daisy Johnson",
 				"Melinda May",
 				"Leo Fitz",
 				"Jemma Simmons",
-				"Daisy Johnson",
 				"Alphonso \"Mack\" Mackenzie",
 				"Yo-Yo",
-				"Deke Shaw"
+				"Davis",
+				"Piper",
+				"Deke Shaw",
+				"Flint",
+				"Phil Coulson LMD",
+				"Enoch",
+				"Malachi"
 			],
 			"series": "Agents of S.H.I.E.L.D.",
 			"season": 6
@@ -377,13 +425,18 @@
 			"name": "Agents of S.H.I.E.L.D. (Season 7)",
 			"wiki": "Agents of S.H.I.E.L.D.",
 			"characters": [
+				"Daisy Johnson",
 				"Melinda May",
 				"Leo Fitz",
 				"Jemma Simmons",
-				"Daisy Johnson",
 				"Alphonso \"Mack\" Mackenzie",
 				"Yo-Yo",
-				"Deke Shaw"
+				"Piper",
+				"Deke Shaw",
+				"Phil Coulson LMD",
+				"Enoch",
+				"Malachi",
+				"Daniel Sousa"
 			],
 			"series": "Agents of S.H.I.E.L.D.",
 			"season": 7

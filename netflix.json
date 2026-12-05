@@ -56,6 +56,12 @@
 		},
 		{
 			"name": "Dorothy Walker",
+			"films": 3,
+			"series": 1,
+			"mainseries": "Jessica Jones"
+		},
+		{
+			"name": "Eddy Costa",
 			"films": 2,
 			"series": 1,
 			"mainseries": "Jessica Jones"
@@ -121,8 +127,14 @@
 			"mainseries": "Jessica Jones"
 		},
 		{
+			"name": "Kingpin",
+			"films": 3,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
 			"name": "Luke Cage",
-			"films": 4,
+			"films": 5,
 			"series": 3,
 			"mainseries": "Luke Cage"
 		},
@@ -205,12 +217,6 @@
 			"mainseries": "Daredevil"
 		},
 		{
-			"name": "The Kingpin",
-			"films": 2,
-			"series": 1,
-			"mainseries": "Daredevil"
-		},
-		{
 			"name": "The Punisher",
 			"films": 3,
 			"series": 2,
@@ -253,7 +259,7 @@
 			"wiki": "Daredevil (Netflix series)",
 			"characters": [
 				"Daredevil",
-				"The Kingpin",
+				"Kingpin",
 				"Karen Page",
 				"Foggy Nelson",
 				"Claire Temple",
@@ -296,7 +302,7 @@
 			"wiki": "Daredevil (Netflix series)",
 			"characters": [
 				"Daredevil",
-				"The Kingpin",
+				"Kingpin",
 				"Karen Page",
 				"Foggy Nelson",
 				"Claire Temple",
@@ -405,7 +411,8 @@
 				"Trish Walker",
 				"Malcolm Ducasse",
 				"Will Simpson",
-				"Dorothy Walker"
+				"Dorothy Walker",
+				"Eddy Costa"
 			],
 			"series": "Jessica Jones",
 			"season": 2,
@@ -449,6 +456,7 @@
 			"wiki": "Daredevil (Netflix series)",
 			"characters": [
 				"Daredevil",
+				"Kingpin",
 				"Karen Page",
 				"Foggy Nelson",
 				"Vanessa Marianna",
@@ -467,8 +475,11 @@
 			"wiki": "Jessica Jones (Netflix series)",
 			"characters": [
 				"Jessica Jones",
+				"Luke Cage",
 				"Trish Walker",
-				"Malcolm Ducasse"
+				"Malcolm Ducasse",
+				"Dorothy Walker",
+				"Eddy Costa"
 			],
 			"series": "Jessica Jones",
 			"season": 3,
