@@ -33,6 +33,14 @@ export function build(rootDir = ROOT, distDir = DIST) {
       copied.push(file);
     }
   }
+
+  // Bundle local D3 v7 UMD build from node_modules (tracked by Dependabot).
+  const d3Src = path.join(rootDir, "node_modules", "d3", "dist", "d3.min.js");
+  if (existsSync(d3Src)) {
+    cpSync(d3Src, path.join(distDir, "d3.min.js"));
+    copied.push("d3.min.js");
+  }
+
   return copied;
 }
 

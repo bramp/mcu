@@ -1,7 +1,183 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Helvetica,
+    Arial,
+    sans-serif;
+  background-color: #eff2f7;
+  color: #1f2937;
+}
+
 p {
-  font-family: Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Sticky top navigation bar */
+.site-nav {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.6rem 1.25rem;
+  background: #ffffff;
+  border-bottom: 1px solid #d1d5db;
   font-size: 14px;
 }
+
+.site-nav .brand {
+  font-weight: 700;
+  color: #111827;
+  text-decoration: none;
+}
+
+.site-nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.site-nav nav a {
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  color: #374151;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-nav nav a:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.site-nav nav a[aria-current="page"] {
+  background: #1f2937;
+  color: #ffffff;
+}
+
+.site-nav .controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.site-nav input[type="search"] {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  width: 200px;
+}
+
+.site-nav button {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.site-nav button:hover {
+  background: #e5e7eb;
+}
+
+/* Scrollable chart container */
+#chart-container {
+  width: 100%;
+  overflow: auto;
+}
+
+/* Landing page */
+.home {
+  max-width: 820px;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem;
+}
+
+.home h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.85rem;
+}
+
+.home .subtitle {
+  margin: 0 0 1.75rem;
+  color: #4b5563;
+  font-size: 1rem;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.chart-card {
+  display: block;
+  padding: 1.15rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.chart-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+.chart-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: #111827;
+}
+
+.chart-card p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.home footer {
+  border-top: 1px solid #d1d5db;
+  padding-top: 1rem;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.home footer a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.home footer a:hover {
+  text-decoration: underline;
+}
+
+/* SVG chart styles */
+svg {
+  display: block;
+  background-color: #eff2f7;
+}
+
 text {
   font-family: Helvetica, Arial, sans-serif;
   font-size: 12px;
@@ -11,23 +187,19 @@ text {
   opacity: 0.15;
 }
 
-svg {
-  background-color: #eff2f7;
-}
-
 rect {
   fill: orange;
   stroke: #000;
-
   cursor: pointer;
 }
+
 path {
   fill: none;
   stroke-width: 2;
   stroke: #333;
-
   cursor: pointer;
 }
+
 circle,
 text {
   cursor: pointer;
@@ -40,17 +212,179 @@ text {
 .movie:hover {
   stroke-width: 2;
   font-weight: bold;
-  z-index: 100;
 }
 
 .intro:hover {
   font-weight: bold;
 }
 
-/* White outline around the text */
-/*.intro text:first-child { */
+/* White halo around text labels */
 .outline {
   fill: #fff;
   stroke: #f9f9f9;
   stroke-width: 3;
+}
+
+/* Film series colors */
+.s-hulk rect {
+  fill: #13ce66;
+}
+
+.s-iron-man rect {
+  fill: #ff4949;
+}
+
+.s-captain-america rect {
+  fill: #1fb6ff;
+}
+
+.s-thor rect {
+  fill: #ffc82c;
+}
+
+.s-guardians-of-the-galaxy rect {
+  fill: #7e5bef;
+}
+
+.s-avengers rect {
+  fill: #bd7614;
+}
+
+.s-spider-man rect {
+  fill: #ef4444;
+}
+
+.s-black-panther rect {
+  fill: #3c6da8;
+}
+
+.s-ant-man rect {
+  fill: #7a8ca9;
+}
+
+.s-doctor-strange rect {
+  fill: #00438d;
+}
+
+.s-captain-marvel rect {
+  fill: orange;
+}
+
+.s-black-widow rect {
+  fill: #b91c1c;
+}
+
+.s-shang-chi rect {
+  fill: #dc2626;
+}
+
+.s-eternals rect {
+  fill: #d97706;
+}
+
+.s-deadpool rect {
+  fill: #991b1b;
+}
+
+.s-thunderbolts rect {
+  fill: #4b5563;
+}
+
+.s-fantastic-four rect {
+  fill: #2563eb;
+}
+
+/* Disney+ series colors */
+.s-wandavision rect {
+  fill: #e11d48;
+}
+
+.s-the-falcon-and-the-winter-soldier rect {
+  fill: #0284c7;
+}
+
+.s-loki rect {
+  fill: #059669;
+}
+
+.s-hawkeye rect {
+  fill: #7c3aed;
+}
+
+.s-moon-knight rect {
+  fill: #cbd5e1;
+}
+
+.s-ms-marvel rect {
+  fill: #db2777;
+}
+
+.s-she-hulk rect {
+  fill: #16a34a;
+}
+
+.s-werewolf-by-night rect {
+  fill: #334155;
+}
+
+.s-secret-invasion rect {
+  fill: #4d7c0f;
+}
+
+.s-echo rect {
+  fill: #c2410c;
+}
+
+.s-agatha-all-along rect {
+  fill: #6d28d9;
+}
+
+.s-ironheart rect {
+  fill: #be123c;
+}
+
+.s-wonder-man rect {
+  fill: #4f46e5;
+}
+
+.s-visionquest rect {
+  fill: #0d9488;
+}
+
+/* ABC series colors */
+.s-agents-of-shield rect {
+  fill: orange;
+}
+
+.s-agent-carter rect {
+  fill: #1fb6ff;
+}
+
+.s-inhumans rect {
+  fill: #9333ea;
+}
+
+/* Netflix / Defenders series colors */
+.s-daredevil rect {
+  fill: #ff4949;
+}
+
+.s-jessica-jones rect {
+  fill: #7e5bef;
+}
+
+.s-luke-cage rect {
+  fill: #bd7614;
+}
+
+.s-the-punisher rect {
+  fill: #3c6da8;
+}
+
+.s-the-defenders rect {
+  fill: #7a8ca9;
+}
+
+.s-iron-fist rect {
+  fill: orange;
 }

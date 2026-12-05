@@ -1,57 +1,62 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=UA-136478-8"
-    ></script>
+    <!-- Google Tag Manager -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "UA-136478-8");
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-KJXQ9QT5");
     </script>
+    <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCU Netflix Television — Character Timeline</title>
     <link rel="stylesheet" href="common.css" />
-    <style>
-      /* The different series */
-      .s-daredevil rect {
-        fill: #ff4949;
-      }
-      .s-jessica-jones rect {
-        fill: #7e5bef;
-      }
-      .s-luke-cage rect {
-        fill: #bd7614;
-      }
-      .s-the-punisher rect {
-        fill: #3c6da8;
-      }
-      .s-the-defenders rect {
-        fill: #7a8ca9;
-      }
-      .s-iron-fist rect {
-        fill: orange;
-      }
-    </style>
   </head>
   <body>
-    <!-- TODO Do I need these -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/es5-shim/4.5.10/es5-shim.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/es6-shim/0.35.3/es6-shim.js"></script>
-    <!-- TODO Update to d3.v3.min.js -->
-    <script src="https://d3js.org/d3.v3.min.js"></script>
-    <script src="https://d3js.org/d3-timer.v1.min.js"></script>
-    <script src="narrative.js"></script>
-    <!--script src="https://cdn.rawgit.com/abcnews/d3-layout-narrative/1.0.0/narrative.js"></script-->
-    <script src="chart.js"></script>
-    <script>
-      load_narrative("netflix.json");
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-KJXQ9QT5"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <header class="site-nav">
+      <a class="brand" href="index.html">MCU Timelines</a>
+      <nav aria-label="Charts">
+        <a href="film.html">Films</a>
+        <a href="all.html">Films + Disney+</a>
+        <a href="disney.html">Disney+</a>
+        <a href="abc.html">ABC</a>
+        <a href="netflix.html" aria-current="page">Netflix</a>
+      </nav>
+      <div class="controls">
+        <input
+          id="character-search"
+          type="search"
+          list="character-list"
+          placeholder="Find character…"
+          aria-label="Find character"
+        />
+        <datalist id="character-list"></datalist>
+        <button id="reset-highlight" type="button">Reset</button>
+      </div>
+    </header>
+    <div id="chart-container"></div>
+    <script src="d3.min.js"></script>
+    <script type="module">
+      import { loadNarrative } from "./chart.js";
+      loadNarrative("netflix.json");
     </script>
-    <!--p>Checkout more at <a href="https://blog.bramp.net/post/2018/04/08/the-mcu/">https://blog.bramp.net/post/2018/04/08/the-mcu/</a></p-->
   </body>
 </html>

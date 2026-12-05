@@ -1,11 +1,38 @@
 // Narrative Charts
 // ================
 //
-// `d3.layout.narrative()`
+// `narrative()`
 //
-// The constructor takes no arguements. All relevant object properties should
+// The constructor takes no arguments. All relevant object properties should
 // be set using the setter functions.
-d3.layout.narrative = function(){
+export function narrative() {
+function interpolateNumber(a, b) {
+	return function(t) {
+		return a * (1 - t) + b * t;
+	};
+}
+
+function arrayMin(arr, accessor) {
+	var minVal = Infinity;
+	for (var i = 0; i < arr.length; i++) {
+		var v = accessor(arr[i]);
+		if (v < minVal) {
+			minVal = v;
+		}
+	}
+	return minVal;
+}
+
+function arrayMax(arr, accessor) {
+	var maxVal = -Infinity;
+	for (var i = 0; i < arr.length; i++) {
+		var v = accessor(arr[i]);
+		if (v > maxVal) {
+			maxVal = v;
+		}
+	}
+	return maxVal;
+}
 
 // Import jLouvian
 // ---------------
@@ -640,13 +667,13 @@ narrative.link = function() {
 
 		// Set control points.
 		if (orientation === 'vertical') {
-			ci = d3.interpolateNumber(y0, y1);
+			ci = interpolateNumber(y0, y1);
 			cx0 = x0;
 			cy0 = ci(curvature);
 			cx1 = x1;
 			cy1 = ci(1-curvature);
 		} else {
-			ci = d3.interpolateNumber(x0, x1);
+			ci = interpolateNumber(x0, x1);
 			cx0 = ci(curvature);
 			cy0 = y0;
 			cx1 = ci(1-curvature);
@@ -1474,16 +1501,16 @@ function computeIntroductionPositions() {
 	// Returns [[x0, y0], [x1, y1]] the coordinates for the top left, and bottom right.
 	function bBox(arr) {
 		var x0,x1,y0,y1;
-		x0 = d3.min(arr, function(d){
+		x0 = arrayMin(arr, function(d){
 			return d.bounds()[0][0];
 		});
-		x1 = d3.max(arr, function(d) {
+		x1 = arrayMax(arr, function(d) {
 			return d.bounds()[1][0];
 		});
-		y0 = d3.min(arr, function(d){
+		y0 = arrayMin(arr, function(d){
 			return d.bounds()[0][1];
 		});
-		y1 = d3.max(arr, function(d) {
+		y1 = arrayMax(arr, function(d) {
 			return d.bounds()[1][1];
 		});
 		return [[x0,y0],[x1,y1]];
@@ -1582,4 +1609,4 @@ function getLabelBounds(){
 	}
 }
 
-};
+}

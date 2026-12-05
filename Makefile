@@ -77,4 +77,5 @@ abc.json: fetch.py abc.csv cache
 	uv run python fetch.py abc.csv > abc.json
 
 server:
-	uv run python -m http.server 8000
+	npm run build
+	uv run python -m http.server 8000 -d dist

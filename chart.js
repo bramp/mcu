@@ -1,445 +1,447 @@
-// Marvel Universe Timeline
+// Marvel Cinematic Universe Timeline
 // By Andrew Brampton (bramp.net)
-//
-// TODO:
-//   Change the z-index on hover (like https://stackoverflow.com/a/13794019/88646)
-//   Introductions may not have the correct bounding box (text can overlap the small intro box)
-//   The program hangs if the character apperances are in alphabetical order
-//
-"use strict";
 
-const movieWidth = 15; // Horiztonal width of movies
+import { narrative as narrativeLayout } from "./narrative.js";
+
+const movieWidth = 15; // Horizontal width of movies
 const labelSize = [100, 15];
 const textHeight = 15;
 const scenePadding = [5, movieWidth / 2, textHeight, movieWidth / 2];
 
-// TODO Refactor this and move the globals elsewhere.
-let films = [];
-
-// The container element (this is the HTML fragment);
-let svg = d3
-  .select("body")
-  .append("svg")
-  .attr("xmlns", "http://www.w3.org/2000/svg")
-  .attr("xmlns:xlink", "http://www.w3.org/1999/xlink")
-  .attr("id", "narrative-chart");
-
-svg.on("click", function () {
-  dim_all(false);
-  draw();
-});
-
-// Request the data
-function load_narrative(file) {
-  d3.json(file, function (err, response) {
-    // Get the data in the format we need to feed to d3.layout.narrative().scenes
-    films = wrangle(response);
-    draw();
-    /*
-		// Party time (to test moves)
-		d3.interval(function() {
-			films = d3.shuffle(films);
-			draw();
-		}, 1500);
-	*/
-  });
-}
-
-function dim_all(value) {
-  films.forEach(function (film) {
-    film._dim = value;
-    film.characters.forEach(function (character) {
-      character._dim = value;
-    });
-  });
-}
-
-function cssName(name) {
+export function cssName(name) {
   return name.toLowerCase().replace(/\s+/g, "-").replace(/\./g, "");
 }
 
-function wrangle(data) {
-  let charactersCache = {};
-  let re = /(.+)\s*(\(.+\))/;
-
-  return data.films.map(function (film) {
-    let matches = film.name.match(re);
-    if (matches) {
-      film.title = [matches[1], matches[2]];
-    } else {
-      film.title = film.name.split(": ", 2);
-    }
-
-    film.characters = film["characters"].map(function (name) {
-      return findCharacterByName(name);
-    });
-
-    return film;
-  });
+export function wrangle(data) {
+  const charactersCache = new Map();
+  const re = /(.+)\s*(\(.+\))/;
 
   function findCharacterByName(name) {
-    charactersCache = charactersCache || {};
-    charactersCache[name] =
-      charactersCache[name] ||
-      data.characters.find(function (character) {
-        return character.name === name;
-      });
-    return charactersCache[name];
+    if (!charactersCache.has(name)) {
+      const found = data.characters.find(
+        (character) => character.name === name
+      );
+      charactersCache.set(name, found ? { ...found } : undefined);
+    }
+    return charactersCache.get(name);
   }
+
+  return data.films.map((film) => {
+    const matches = film.name.match(re);
+    const title = matches
+      ? [matches[1].trim(), matches[2]]
+      : film.name.split(": ", 2);
+
+    return {
+      ...film,
+      title,
+      characters: film.characters
+        .map((name) => findCharacterByName(name))
+        .filter(Boolean),
+    };
+  });
 }
 
 function transition(selection) {
-  return selection.transition().duration(1000);
-}
-
-function fadein(selection) {
-  return selection.transition().duration(1000); //.style("opacity", 1);
-}
-
-function fadeout(selection) {
-  return selection.transition().duration(1000); //.style("opacity", 0);
+  return selection.transition().duration(600);
 }
 
 /**
- * Appends two overlapping text elements to the object. This allows
- * the back text to add a white highlight around the front black text.
- *
- * @param      {<type>}  svg     The svg
- * @return     {<type>}  A new group element containing the text.
+ * Appends two overlapping text elements to the container so the back text
+ * creates a white halo around the front label.
  */
-function outlineText(svg) {
-  let g = svg.append("g");
-
-  // Append two actual 'text' nodes to fake an 'outside' outline.
+function outlineText(parent) {
+  const g = parent.append("g");
   g.append("text").attr("class", "outline");
   g.append("text");
-
   return g;
 }
 
-function draw() {
-  // Some defaults
-  let suggestedWidth = films.length * movieWidth * 6;
-  let suggestedHeight = 1600;
+export async function loadNarrative(file) {
+  const container = d3.select("#chart-container").empty()
+    ? d3.select("body")
+    : d3.select("#chart-container");
 
-  // Calculate the dimensions of every character label.
-  films.forEach(function (film) {
-    // Delete cached values (to ensure narrative recalculates them)
-    delete film.x;
-    delete film.y;
-    delete film.start;
-    delete film.duration;
+  const svg = container
+    .append("svg")
+    .attr("xmlns", "http://www.w3.org/2000/svg")
+    .attr("id", "narrative-chart");
 
-    film.textHeight = film.title.length * textHeight; // TODO actually calculate this.
-    film.padding = scenePadding.slice(0);
-    film.padding[0] += film.textHeight;
+  const response = await d3.json(file);
+  const films = wrangle(response);
+  let lastLayout = null;
 
-    film.characters.forEach(function (character) {
-      delete character.x;
-      delete character.y;
-
-      // TODO calculate the height
-      character.width =
-        character.width ||
-        svg
-          .append("text")
-          .attr("opacity", 0)
-          .attr("class", "temp")
-          .text(character.name)
-          .node()
-          .getComputedTextLength() + 10;
+  function dimAll(value) {
+    films.forEach((film) => {
+      film._dim = value;
+      film.characters.forEach((character) => {
+        character._dim = value;
+      });
     });
+  }
+
+  function highlightCharacter(character) {
+    dimAll(true);
+    character._dim = false;
+    character.appearances.forEach((appearance) => {
+      appearance.scene._dim = false;
+    });
+    updateStyles();
+  }
+
+  function highlightFilm(film) {
+    dimAll(true);
+    film._dim = false;
+    film.characters.forEach((character) => {
+      character._dim = false;
+    });
+    updateStyles();
+  }
+
+  function clearHighlight() {
+    dimAll(false);
+    updateStyles();
+    const searchInput = document.getElementById("character-search");
+    if (searchInput) {
+      searchInput.value = "";
+    }
+  }
+
+  svg.on("click", () => {
+    clearHighlight();
   });
 
-  // Remove all the temporary labels.
-  svg.selectAll("text.temp").remove();
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      clearHighlight();
+    }
+  });
 
-  // Do the layout (https://abcnews.github.io/d3-layout-narrative/)
-  let narrative = d3.layout
-    .narrative()
-    .scenes(films)
-    .size([suggestedWidth, suggestedHeight])
-    .pathSpace(labelSize[1]) // Vertical space available to each character’s path
-    .groupMargin(0) // Not sure
-    .labelSize(labelSize) // Intro label (character names) size
-    .scenePadding(scenePadding) // Padding around the scene
-    .labelPosition("left")
-    .layout();
+  function updateStyles() {
+    svg.selectAll("path.link").classed("dim", (d) => Boolean(d.character._dim));
 
-  // Get the extent so we can re-size the SVG appropriately.
-  transition(svg.data([narrative]))
-    .attr("width", function (n) {
-      return n.extent()[0] + 40; // 40px pad to fit the long "Avengers" title, which is last.
-    })
-    .attr("height", function (n) {
-      return n.extent()[1];
-    });
-
-  drawLinks(svg, narrative);
-  drawIntros(svg, narrative);
-  drawMovies(svg, narrative);
-  drawAppearances(svg);
-  drawCopyright(svg, narrative);
-}
-
-// Draw links between movies
-function drawLinks(svg, narrative) {
-  /*
-	// Key function
-	function(d) {
-		if (d.source.scene) {
-			 // This character's link from a particular movie
-			return d.character.name + '-' + d.source.scene.name;
-		}
-		return d.character.name; // This characters source
-	}
-	*/
-
-  let links = svg.selectAll("path").data(narrative.links());
-  links
-    .enter()
-    .append("path")
-    .on("click", function (link) {
-      dim_all(true);
-
-      // Highlight the current character, and all movies
-      link.character._dim = false;
-      link.character.appearances.forEach(function (a) {
-        a.scene._dim = false;
-      });
-
-      draw();
-      d3.event.stopPropagation();
-    });
-  fadeout(links.exit()).remove();
-
-  fadein(links)
-    .attr("d", narrative.link())
-    .attr("class", function (d) {
-      return d.character._dim ? "dim" : "";
-    });
-}
-
-// Draw intro nodes (character names)
-function drawIntros(svg, narrative) {
-  let intros = svg
-    .selectAll("g.intro")
-    .data(narrative.introductions(), function (intro) {
-      return intro.character.name;
-    });
-  intros.exit().remove();
-
-  let g = intros
-    .enter()
-    .append("g")
-    .attr("class", "intro")
-    .attr("transform", function (intro) {
-      let x = Math.round(intro.x);
-      let y = Math.round(intro.y);
-      return "translate(" + [x, y] + ")";
-    })
-    .on("click", function (intro) {
-      dim_all(true);
-
-      // Highlight the current character, and all movies
-      intro.character._dim = false;
-      intro.character.appearances.forEach(function (appearance) {
-        appearance.scene._dim = false;
-      });
-
-      draw();
-      d3.event.stopPropagation();
-    });
-
-  g.append("rect")
-    .attr("y", -4)
-    .attr("x", -4)
-    .attr("width", 4)
-    .attr("height", 8);
-
-  outlineText(g)
-    .selectAll("text")
-    .attr("text-anchor", "end")
-    .attr("y", "4px")
-    .attr("x", "-8px");
-
-  // Update
-  g = fadein(intros)
-    .attr("class", function (intro) {
-      return (
-        "intro s-" +
-        cssName(intro.character.mainseries) +
-        (intro.character._dim ? " dim" : "")
+    svg
+      .selectAll("g.intro")
+      .attr(
+        "class",
+        (intro) =>
+          `intro s-${cssName(intro.character.mainseries)}${intro.character._dim ? " dim" : ""}`
       );
-    })
-    .attr("transform", function (intro) {
-      let x = Math.round(intro.x);
-      let y = Math.round(intro.y);
-      return "translate(" + [x, y] + ")";
-    });
 
-  g.selectAll("text").text(function (intro) {
-    return intro.character.name;
-  });
-}
+    svg
+      .selectAll("g.movie")
+      .selectAll("rect")
+      .classed("dim", (film) => Boolean(film._dim));
 
-// Draw the movies
-function drawMovies(svg, narrative) {
-  let movies = svg
-    .selectAll("g.movie")
-    .data(narrative.scenes(), function (scene) {
-      return scene.name;
-    });
-  movies.exit().remove();
-
-  const verticalPadding = 5; // Little nudge at each end to make it look nicer.
-
-  let transform = function (film) {
-    const x = Math.round(film.x) + 0.5;
-    const y = Math.round(film.y) + 0.5;
-    return "translate(" + [x, y] + ")";
-  };
-
-  let g = movies
-    .enter()
-    .append("g")
-    .attr("class", "movie")
-    .attr("transform", transform)
-    .on("click", function (film) {
-      dim_all(true);
-
-      // Highlight the movies and all characters
-      film._dim = false;
-      film.characters.forEach(function (character) {
-        character._dim = false;
+    svg
+      .selectAll("g.movie")
+      .selectAll("text")
+      .attr("class", function (film) {
+        const isOutline = d3.select(this).classed("outline");
+        return `${isOutline ? "outline" : ""}${film._dim ? (isOutline ? " dim" : "dim") : ""}`;
       });
 
-      draw();
-      d3.event.stopPropagation();
+    svg
+      .selectAll("g.movie")
+      .selectAll("circle")
+      .classed("dim", (appearance) => Boolean(appearance.character._dim));
+  }
+
+  function draw() {
+    const suggestedWidth = films.length * movieWidth * 6;
+    const suggestedHeight = Math.max(800, response.characters.length * 18);
+
+    // Measure every character label once before layout.
+    films.forEach((film) => {
+      delete film.x;
+      delete film.y;
+      delete film.start;
+      delete film.duration;
+
+      film.textHeight = film.title.length * textHeight;
+      film.padding = scenePadding.slice(0);
+      film.padding[0] += film.textHeight;
+
+      film.characters.forEach((character) => {
+        delete character.x;
+        delete character.y;
+
+        if (!character.width) {
+          character.width =
+            svg
+              .append("text")
+              .attr("opacity", 0)
+              .attr("class", "temp")
+              .text(character.name)
+              .node()
+              .getComputedTextLength() + 10;
+        }
+      });
     });
 
-  let text = outlineText(g).selectAll("text").attr("text-anchor", "middle");
+    svg.selectAll("text.temp").remove();
 
-  let tspan = text.selectAll("tspan").data(function (scene) {
-    return scene.title;
-  });
+    const layout = narrativeLayout()
+      .scenes(films)
+      .size([suggestedWidth, suggestedHeight])
+      .pathSpace(labelSize[1])
+      .groupMargin(0)
+      .labelSize(labelSize)
+      .scenePadding(scenePadding)
+      .labelPosition("left")
+      .layout();
 
-  tspan.exit().remove();
-  tspan
-    .enter()
-    .append("tspan")
-    .attr("x", movieWidth / 2 + "px")
-    .attr("y", function (title, i) {
-      return i * textHeight + 10;
-    });
+    lastLayout = layout;
 
-  g.append("rect")
-    .attr("x", 0)
-    .attr("y", function (scene) {
-      return scene.padding[0] - verticalPadding;
-    })
-    .attr("rx", 3)
-    .attr("ry", 3);
+    const [extentW, extentH] = layout.extent();
+    svg
+      .attr("width", Math.ceil(extentW + 80))
+      .attr("height", Math.ceil(extentH + 60));
 
-  // Update
-  movies = transition(movies)
-    .attr("class", function (scene) {
-      return (
-        "movie" +
-        " s-" +
-        cssName(scene.series) +
-        (scene.phase ? " p" + scene.phase : "")
+    drawLinks(svg, layout);
+    drawIntros(svg, layout);
+    drawMovies(svg, layout);
+    drawAppearances(svg);
+    drawCopyright(svg, layout);
+  }
+
+  function drawLinks(root, layout) {
+    const links = root
+      .selectAll("path.link")
+      .data(layout.links())
+      .join((enter) =>
+        enter
+          .append("path")
+          .attr("class", "link")
+          .on("click", (event, link) => {
+            highlightCharacter(link.character);
+            event.stopPropagation();
+          })
       );
-    })
-    .attr("transform", transform);
 
-  movies
-    .selectAll("rect")
-    .attr("width", movieWidth)
-    .attr("height", function (film) {
-      return (
-        film.height - film.padding[0] - film.padding[2] + 2 * verticalPadding
-      ); // TODO Fix the padding above/below the dots
-    })
-    .attr("class", function (film) {
+    transition(links)
+      .attr("d", layout.link())
+      .attr("class", (d) => `link${d.character._dim ? " dim" : ""}`);
+  }
+
+  function drawIntros(root, layout) {
+    const intros = root
+      .selectAll("g.intro")
+      .data(layout.introductions(), (intro) => intro.character.name)
+      .join((enter) => {
+        const g = enter
+          .append("g")
+          .attr("class", "intro")
+          .attr(
+            "transform",
+            (intro) =>
+              `translate(${Math.round(intro.x)},${Math.round(intro.y)})`
+          )
+          .on("mouseenter", function () {
+            d3.select(this).raise();
+          })
+          .on("click", (event, intro) => {
+            highlightCharacter(intro.character);
+            event.stopPropagation();
+          });
+
+        g.append("rect")
+          .attr("y", -4)
+          .attr("x", -4)
+          .attr("width", 4)
+          .attr("height", 8);
+
+        outlineText(g)
+          .selectAll("text")
+          .attr("text-anchor", "end")
+          .attr("y", "4px")
+          .attr("x", "-8px");
+
+        return g;
+      });
+
+    intros
+      .attr(
+        "class",
+        (intro) =>
+          `intro s-${cssName(intro.character.mainseries)}${intro.character._dim ? " dim" : ""}`
+      )
+      .selectAll("text")
+      .text((intro) => intro.character.name);
+
+    transition(intros).attr(
+      "transform",
+      (intro) => `translate(${Math.round(intro.x)},${Math.round(intro.y)})`
+    );
+  }
+
+  function drawMovies(root, layout) {
+    const verticalPadding = 5;
+
+    const transform = (film) => {
+      const x = Math.round(film.x) + 0.5;
+      const y = Math.round(film.y) + 0.5;
+      return `translate(${x},${y})`;
+    };
+
+    const movies = root
+      .selectAll("g.movie")
+      .data(layout.scenes(), (scene) => scene.name)
+      .join((enter) => {
+        const g = enter
+          .append("g")
+          .attr("class", "movie")
+          .attr("transform", transform)
+          .on("mouseenter", function () {
+            d3.select(this).raise();
+          })
+          .on("click", (event, film) => {
+            highlightFilm(film);
+            event.stopPropagation();
+          });
+
+        outlineText(g).selectAll("text").attr("text-anchor", "middle");
+
+        g.append("rect")
+          .attr("x", 0)
+          .attr("y", (scene) => scene.padding[0] - verticalPadding)
+          .attr("rx", 3)
+          .attr("ry", 3);
+
+        return g;
+      });
+
+    movies.attr(
+      "class",
+      (scene) =>
+        `movie s-${cssName(scene.series)}${scene.phase ? ` p${scene.phase}` : ""}`
+    );
+
+    transition(movies).attr("transform", transform);
+
+    movies
+      .selectAll("rect")
+      .attr("width", movieWidth)
+      .attr(
+        "height",
+        (film) =>
+          film.height - film.padding[0] - film.padding[2] + 2 * verticalPadding
+      )
+      .attr("class", (film) => (film._dim ? "dim" : ""));
+
+    const text = movies.selectAll("text").attr("class", function (film) {
+      if (d3.select(this).classed("outline")) {
+        return `outline${film._dim ? " dim" : ""}`;
+      }
       return film._dim ? "dim" : "";
     });
 
-  text = movies.selectAll("text").attr("class", function (film) {
-    if (d3.select(this).classed("outline")) {
-      return "outline" + (film._dim ? " dim" : "");
-    }
-    return film._dim ? "dim" : "";
-  });
+    text
+      .selectAll("tspan")
+      .data((scene) => scene.title)
+      .join("tspan")
+      .text((title) => title)
+      .attr("x", `${movieWidth / 2}px`)
+      .attr("y", (_title, i) => i * textHeight + 10);
+  }
 
-  text
-    .selectAll("tspan")
-    .text(function (title) {
-      return title;
-    })
-    .attr("x", movieWidth / 2 + "px")
-    .attr("y", function (title, i) {
-      return i * textHeight + 10;
-    });
-}
+  function drawAppearances(root) {
+    root
+      .selectAll("g.movie")
+      .selectAll("circle")
+      .data((scene) => scene.appearances)
+      .join("circle")
+      .attr("r", 3)
+      .attr("class", (appearance) => (appearance.character._dim ? "dim" : ""))
+      .attr("cx", (appearance) => appearance.x)
+      .attr("cy", (appearance) => appearance.y);
+  }
 
-// Draw appearances (dots on the movies)
-function drawAppearances(svg) {
-  let appearances = svg
-    .selectAll(".movie")
-    .selectAll("circle")
-    .data(function (scene) {
-      return scene.appearances;
-    });
-  appearances.enter().append("circle").attr("r", 3);
-  appearances.exit().remove();
-
-  svg
-    .selectAll(".movie")
-    .selectAll("circle")
-    .attr("class", function (appearance) {
-      return appearance.character._dim ? "dim" : "";
-    })
-    .attr("cx", function (appearance) {
-      return appearance.x;
-    })
-    .attr("cy", function (appearance) {
-      return appearance.y;
-    });
-}
-
-// Copyright (in bottom left)
-function drawCopyright(svg, narrative) {
-  let copyright = svg.selectAll("g.copyright").data([narrative]);
-  copyright.exit().remove();
-
-  let g = copyright
-    .enter()
-    .append("a")
-    .attr("xlink:href", "https://blog.bramp.net/post/2018/04/08/the-mcu/");
-
-  let text = outlineText(g)
-    .attr("class", "copyright")
-    .attr("transform", function (n) {
-      const extent = n.extent();
-      const x = 20;
-      const y = extent[1] - 2 * textHeight - 10;
-      return "translate(" + [x, y] + ")";
-    })
-    .selectAll("text");
-
-  text.append("tspan").text("Marvel Cinematic Universe - Character Timeline");
-  text
-    .append("tspan")
-    .attr("x", "0")
-    .attr("dy", "1.4em")
-    .text("By Andrew Brampton (bramp.net) - 2018-05-13");
-
-  // Update
-  transition(svg.selectAll("g.copyright")).attr("transform", function (n) {
-    const extent = n.extent();
+  function drawCopyright(root, layout) {
+    const [, extentH] = layout.extent();
     const x = 20;
-    const y = extent[1] - 2 * textHeight - 10;
-    return "translate(" + [x, y] + ")";
-  });
+    const y = Math.ceil(extentH + 18);
+
+    const copyright = root
+      .selectAll("a.copyright-link")
+      .data([layout])
+      .join((enter) => {
+        const a = enter
+          .append("a")
+          .attr("class", "copyright-link")
+          .attr("href", "https://blog.bramp.net/post/2018/04/08/the-mcu/");
+
+        const text = outlineText(a)
+          .attr("class", "copyright")
+          .attr("transform", `translate(${x},${y})`)
+          .selectAll("text");
+
+        text
+          .append("tspan")
+          .text("Marvel Cinematic Universe — Character Timeline");
+        text
+          .append("tspan")
+          .attr("x", "0")
+          .attr("dy", "1.4em")
+          .text("By Andrew Brampton (bramp.net) · 2018–2026");
+
+        return a;
+      });
+
+    transition(copyright.select("g.copyright")).attr(
+      "transform",
+      `translate(${x},${y})`
+    );
+  }
+
+  draw();
+
+  // Wire optional character search and reset controls in the header bar.
+  const datalist = document.getElementById("character-list");
+  const searchInput = document.getElementById("character-search");
+  const resetBtn = document.getElementById("reset-highlight");
+
+  if (datalist && lastLayout) {
+    const sortedNames = lastLayout
+      .characters()
+      .map((c) => c.name)
+      .sort((a, b) => a.localeCompare(b));
+    datalist.replaceChildren(
+      ...sortedNames.map((name) => {
+        const option = document.createElement("option");
+        option.value = name;
+        return option;
+      })
+    );
+  }
+
+  if (searchInput && lastLayout) {
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      if (!query) {
+        clearHighlight();
+        return;
+      }
+      const match = lastLayout
+        .characters()
+        .find((c) => c.name.toLowerCase() === query);
+      if (match) {
+        highlightCharacter(match);
+        const scrollEl = document.getElementById("chart-container");
+        if (scrollEl && match.introduction) {
+          scrollEl.scrollTo({
+            left: Math.max(0, match.introduction.x - 240),
+            top: Math.max(0, match.introduction.y - 200),
+            behavior: "smooth",
+          });
+        }
+      }
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      clearHighlight();
+    });
+  }
 }

@@ -26,14 +26,11 @@ export default [
     files: ["chart.js"],
     languageOptions: {
       ecmaVersion: "latest",
-      sourceType: "script",
+      sourceType: "module",
       globals: {
         ...globals.browser,
         d3: "readonly",
       },
-    },
-    rules: {
-      "no-unused-vars": ["error", { varsIgnorePattern: "^load_narrative$" }],
     },
   },
 ];

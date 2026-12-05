@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { cssName, wrangle } from "../chart.js";
 import { build } from "../scripts/build.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
@@ -38,21 +39,62 @@ describe("committed datasets", () => {
   }
 });
 
+describe("chart helpers", () => {
+  it("normalizes series names to CSS classes", () => {
+    expect(cssName("Agents of S.H.I.E.L.D.")).toBe("agents-of-shield");
+    expect(cssName("Guardians of the Galaxy")).toBe("guardians-of-the-galaxy");
+    expect(cssName("The Fantastic Four")).toBe("the-fantastic-four");
+  });
+
+  it("wrangles dataset titles and shares character object references", () => {
+    const sample = {
+      characters: [{ name: "Iron Man", mainseries: "Iron Man" }],
+      films: [
+        {
+          name: "Iron Man: Armored",
+          series: "Iron Man",
+          characters: ["Iron Man"],
+        },
+        {
+          name: "Daredevil (Season 1)",
+          series: "Daredevil",
+          characters: ["Iron Man"],
+        },
+      ],
+    };
+    const films = wrangle(sample);
+    expect(films[0].title).toEqual(["Iron Man", "Armored"]);
+    expect(films[1].title).toEqual(["Daredevil", "(Season 1)"]);
+    expect(films[0].characters[0]).toBe(films[1].characters[0]);
+  });
+});
+
 describe("static site build", () => {
-  it("copies expected static assets into dist directory", () => {
+  it("copies expected static assets and D3 v7 into dist directory", () => {
     const outDir = mkdtempSync(path.join(tmpdir(), "mcu-build-test-"));
     try {
       const copied = build(REPO_ROOT, outDir);
-      expect(copied).toContain("film.html");
-      expect(copied).toContain("abc.html");
-      expect(copied).toContain("netflix.html");
-      expect(copied).toContain("chart.js");
-      expect(copied).toContain("narrative.js");
-      expect(copied).toContain("film.json");
-      expect(copied).toContain("disney.json");
-      expect(copied).toContain("all.json");
+      for (const expected of [
+        "index.html",
+        "film.html",
+        "all.html",
+        "disney.html",
+        "abc.html",
+        "netflix.html",
+        "common.css",
+        "chart.js",
+        "narrative.js",
+        "d3.min.js",
+        "film.json",
+        "disney.json",
+        "all.json",
+        "abc.json",
+        "netflix.json",
+      ]) {
+        expect(copied).toContain(expected);
+        expect(existsSync(path.join(outDir, expected))).toBe(true);
+      }
 
-      expect(existsSync(path.join(outDir, "film.html"))).toBe(true);
       expect(existsSync(path.join(outDir, "fetch.py"))).toBe(false);
       expect(existsSync(path.join(outDir, "package.json"))).toBe(false);
     } finally {

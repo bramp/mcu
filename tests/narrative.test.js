@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
 import { describe, expect, it } from "vitest";
+import { narrative as narrativeLayout } from "../narrative.js";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -26,18 +26,7 @@ function runNarrative(filename, { sortAlphabetically = false } = {}) {
     };
   });
 
-  const d3 = {
-    layout: {},
-    interpolateNumber: (a, b) => (t) => a * (1 - t) + b * t,
-    min: (arr, fn) => Math.min(...arr.map(fn)),
-    max: (arr, fn) => Math.max(...arr.map(fn)),
-  };
-
-  const code = readFileSync(path.join(REPO_ROOT, "narrative.js"), "utf8");
-  vm.runInNewContext(code, { d3 });
-
-  return d3.layout
-    .narrative()
+  return narrativeLayout()
     .scenes(films)
     .size([films.length * 15 * 6, 1600])
     .pathSpace(15)
@@ -50,11 +39,11 @@ function runNarrative(filename, { sortAlphabetically = false } = {}) {
 
 describe("narrative layout optimization", () => {
   it("minimizes vertical movement on film.json while preserving straight intro lanes", () => {
-    const narrative = runNarrative("film.json");
-    const links = narrative
+    const layout = runNarrative("film.json");
+    const links = layout
       .links()
       .filter((l) => l.source.scene && l.target.scene);
-    const introLinks = narrative
+    const introLinks = layout
       .links()
       .filter((l) => !l.source.scene && l.target.scene);
 
@@ -90,7 +79,7 @@ describe("narrative layout optimization", () => {
     );
 
     // Compact height, low total travel, flat Fantastic 4 -> Doomsday & straight intros.
-    expect(narrative.extent()[1]).toBeLessThan(1200);
+    expect(layout.extent()[1]).toBeLessThan(1200);
     expect(totalDy).toBeLessThan(35000);
     expect(captainMarvelDy).not.toBeNull();
     expect(captainMarvelDy).toBeLessThan(400);
@@ -99,9 +88,9 @@ describe("narrative layout optimization", () => {
   });
 
   it("handles alphabetically sorted character appearances without hanging", () => {
-    const narrative = runNarrative("film.json", { sortAlphabetically: true });
-    expect(narrative.scenes().length).toBeGreaterThan(0);
-    expect(narrative.links().length).toBeGreaterThan(0);
+    const layout = runNarrative("film.json", { sortAlphabetically: true });
+    expect(layout.scenes().length).toBeGreaterThan(0);
+    expect(layout.links().length).toBeGreaterThan(0);
   });
 
   for (const filename of [
@@ -111,13 +100,12 @@ describe("narrative layout optimization", () => {
     "abc.json",
     "netflix.json",
   ]) {
-    it(`produces non-overlapping introduction labels for ${filename}`, () => {
-      const narrative = runNarrative(filename);
-      const intros = narrative.introductions();
-      expect(narrative.scenes().length).toBeGreaterThan(0);
+    it(`produces non-overlapping, straight introduction labels for ${filename}`, () => {
+      const layout = runNarrative(filename);
+      const intros = layout.introductions();
+      expect(layout.scenes().length).toBeGreaterThan(0);
       expect(intros.length).toBeGreaterThan(0);
 
-      // Verify no two introductions overlap (e.g. from height clamping)
       for (let i = 0; i < intros.length; i++) {
         for (let j = i + 1; j < intros.length; j++) {
           const a = intros[i].bounds();
