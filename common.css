@@ -73,12 +73,22 @@ p {
   gap: 0.4rem;
 }
 
-.site-nav input[type="search"] {
+.site-nav input[type="search"],
+.site-nav select {
   padding: 0.3rem 0.6rem;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
   font-size: 13px;
-  width: 200px;
+}
+
+.site-nav input[type="search"] {
+  width: 180px;
+}
+
+.site-nav select[hidden] {
+  display: none;
 }
 
 .site-nav button {
@@ -95,10 +105,79 @@ p {
   background: #e5e7eb;
 }
 
-/* Scrollable chart container */
+/* Scrollable & drag-pannable chart container */
 #chart-container {
   width: 100%;
   overflow: auto;
+  cursor: grab;
+  user-select: none;
+}
+
+#chart-container.is-panning,
+#chart-container.is-panning * {
+  cursor: grabbing !important;
+}
+
+/* Hover tooltip */
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  max-width: 280px;
+  padding: 0.5rem 0.7rem;
+  background: rgba(17, 24, 39, 0.94);
+  color: #f9fafb;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.tooltip[hidden] {
+  display: none;
+}
+
+.tooltip-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.tooltip-meta {
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.tooltip-detail {
+  color: #e5e7eb;
+  margin-top: 4px;
+}
+
+/* Phase band headers & dividers */
+.phase-bg {
+  fill: rgba(255, 255, 255, 0.38);
+  stroke: none;
+  cursor: inherit;
+}
+
+.phase-divider {
+  stroke: #cbd5e1;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.phase-label {
+  fill: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: inherit;
+}
+
+.empty-message {
+  fill: #4b5563;
+  font-size: 14px;
+  cursor: default;
 }
 
 /* Landing page */
