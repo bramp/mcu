@@ -4,7 +4,7 @@
 import { narrative as narrativeLayout } from "./narrative.js";
 
 const movieWidth = 15; // Horizontal width of movies
-const labelSize = [100, 15];
+const labelSize = [140, 15];
 const textHeight = 15;
 const scenePadding = [5, movieWidth / 2, textHeight, movieWidth / 2];
 

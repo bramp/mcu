@@ -136,6 +136,7 @@ describe("static site build", () => {
         "chart.js",
         "narrative.js",
         "d3.min.js",
+        "og-image.jpg",
         "film.json",
         "disney.json",
         "all.json",
@@ -160,6 +161,9 @@ describe("static site build", () => {
       expect(builtFilmHtml).toMatch(/\.\/chart\.js\?v=[0-9a-f]{8}/);
       expect(builtFilmHtml).toMatch(/\.\/narrative\.js\?v=[0-9a-f]{8}/);
       expect(builtFilmHtml).toMatch(/film\.json\?v=[0-9a-f]{8}/);
+      expect(builtFilmHtml).toMatch(
+        /property="og:image"\s+content="https:\/\/bramp\.github\.io\/mcu\/og-image\.jpg"/
+      );
       expect(builtChartJs).toMatch(/\.\/narrative\.js\?v=[0-9a-f]{8}/);
     } finally {
       rmSync(outDir, { recursive: true, force: true });

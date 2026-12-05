@@ -25,6 +25,7 @@ const ASSET_FILES = [
   "common.css",
   "narrative.js",
   "chart.js",
+  "og-image.jpg",
   "film.json",
   "abc.json",
   "netflix.json",
