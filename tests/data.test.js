@@ -97,6 +97,19 @@ describe("static site build", () => {
 
       expect(existsSync(path.join(outDir, "fetch.py"))).toBe(false);
       expect(existsSync(path.join(outDir, "package.json"))).toBe(false);
+
+      // Verify content-hash cache-busting query strings are injected and consistent.
+      const builtFilmHtml = readFileSync(
+        path.join(outDir, "film.html"),
+        "utf8"
+      );
+      const builtChartJs = readFileSync(path.join(outDir, "chart.js"), "utf8");
+      expect(builtFilmHtml).toMatch(/common\.css\?v=[0-9a-f]{8}/);
+      expect(builtFilmHtml).toMatch(/d3\.min\.js\?v=[0-9a-f]{8}/);
+      expect(builtFilmHtml).toMatch(/\.\/chart\.js\?v=[0-9a-f]{8}/);
+      expect(builtFilmHtml).toMatch(/\.\/narrative\.js\?v=[0-9a-f]{8}/);
+      expect(builtFilmHtml).toMatch(/film\.json\?v=[0-9a-f]{8}/);
+      expect(builtChartJs).toMatch(/\.\/narrative\.js\?v=[0-9a-f]{8}/);
     } finally {
       rmSync(outDir, { recursive: true, force: true });
     }

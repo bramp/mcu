@@ -19,6 +19,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MCU Netflix Television — Character Timeline</title>
     <link rel="stylesheet" href="common.css" />
+    <link rel="modulepreload" href="./chart.js" />
+    <link rel="modulepreload" href="./narrative.js" />
+    <link
+      rel="preload"
+      href="netflix.json"
+      as="fetch"
+      crossorigin="anonymous"
+    />
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
@@ -53,7 +61,7 @@
       </div>
     </header>
     <div id="chart-container"></div>
-    <script src="d3.min.js"></script>
+    <script defer src="d3.min.js"></script>
     <script type="module">
       import { loadNarrative } from "./chart.js";
       loadNarrative("netflix.json");

@@ -42,8 +42,37 @@ export function wrangle(data) {
   });
 }
 
-function transition(selection) {
-  return selection.transition().duration(600);
+function measureTextWidths(svg, characters) {
+  const unmeasured = characters.filter((c) => !c.width);
+  if (unmeasured.length === 0) {
+    return;
+  }
+
+  // Prefer Canvas 2D text measurement to avoid synchronous SVG layout reflows.
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext ? canvas.getContext("2d") : null;
+  if (ctx) {
+    ctx.font = "12px Helvetica, Arial, sans-serif";
+    for (const character of unmeasured) {
+      character.width = Math.ceil(ctx.measureText(character.name).width) + 10;
+    }
+    return;
+  }
+
+  // Batched SVG fallback (one append pass, one read pass, one remove pass).
+  const tempNodes = unmeasured.map((character) => ({
+    character,
+    node: svg
+      .append("text")
+      .attr("opacity", 0)
+      .attr("class", "temp")
+      .text(character.name)
+      .node(),
+  }));
+  for (const { character, node } of tempNodes) {
+    character.width = node.getComputedTextLength() + 10;
+  }
+  svg.selectAll("text.temp").remove();
 }
 
 /**
@@ -58,6 +87,16 @@ function outlineText(parent) {
 }
 
 export async function loadNarrative(file) {
+  const dataPromise = fetch(file, {
+    mode: "cors",
+    credentials: "same-origin",
+  }).then((res) => {
+    if (!res.ok) {
+      throw new Error(`Failed to load ${file}: ${res.status}`);
+    }
+    return res.json();
+  });
+
   const container = d3.select("#chart-container").empty()
     ? d3.select("body")
     : d3.select("#chart-container");
@@ -67,7 +106,7 @@ export async function loadNarrative(file) {
     .attr("xmlns", "http://www.w3.org/2000/svg")
     .attr("id", "narrative-chart");
 
-  const response = await d3.json(file);
+  const response = await dataPromise;
   const films = wrangle(response);
   let lastLayout = null;
 
@@ -151,7 +190,7 @@ export async function loadNarrative(file) {
     const suggestedWidth = films.length * movieWidth * 6;
     const suggestedHeight = Math.max(800, response.characters.length * 18);
 
-    // Measure every character label once before layout.
+    const uniqueCharacters = new Set();
     films.forEach((film) => {
       delete film.x;
       delete film.y;
@@ -165,21 +204,11 @@ export async function loadNarrative(file) {
       film.characters.forEach((character) => {
         delete character.x;
         delete character.y;
-
-        if (!character.width) {
-          character.width =
-            svg
-              .append("text")
-              .attr("opacity", 0)
-              .attr("class", "temp")
-              .text(character.name)
-              .node()
-              .getComputedTextLength() + 10;
-        }
+        uniqueCharacters.add(character);
       });
     });
 
-    svg.selectAll("text.temp").remove();
+    measureTextWidths(svg, [...uniqueCharacters]);
 
     const layout = narrativeLayout()
       .scenes(films)
@@ -219,7 +248,7 @@ export async function loadNarrative(file) {
           })
       );
 
-    transition(links)
+    links
       .attr("d", layout.link())
       .attr("class", (d) => `link${d.character._dim ? " dim" : ""}`);
   }
@@ -266,13 +295,12 @@ export async function loadNarrative(file) {
         (intro) =>
           `intro s-${cssName(intro.character.mainseries)}${intro.character._dim ? " dim" : ""}`
       )
+      .attr(
+        "transform",
+        (intro) => `translate(${Math.round(intro.x)},${Math.round(intro.y)})`
+      )
       .selectAll("text")
       .text((intro) => intro.character.name);
-
-    transition(intros).attr(
-      "transform",
-      (intro) => `translate(${Math.round(intro.x)},${Math.round(intro.y)})`
-    );
   }
 
   function drawMovies(root, layout) {
@@ -311,13 +339,13 @@ export async function loadNarrative(file) {
         return g;
       });
 
-    movies.attr(
-      "class",
-      (scene) =>
-        `movie s-${cssName(scene.series)}${scene.phase ? ` p${scene.phase}` : ""}`
-    );
-
-    transition(movies).attr("transform", transform);
+    movies
+      .attr(
+        "class",
+        (scene) =>
+          `movie s-${cssName(scene.series)}${scene.phase ? ` p${scene.phase}` : ""}`
+      )
+      .attr("transform", transform);
 
     movies
       .selectAll("rect")
@@ -388,10 +416,7 @@ export async function loadNarrative(file) {
         return a;
       });
 
-    transition(copyright.select("g.copyright")).attr(
-      "transform",
-      `translate(${x},${y})`
-    );
+    copyright.select("g.copyright").attr("transform", `translate(${x},${y})`);
   }
 
   draw();

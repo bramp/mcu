@@ -786,37 +786,20 @@ function computeSceneCharacters() {
 	});
 
 	// Recursively filter appearances so we ultimately only include characters
-	// with more than a single appearance and scenes with more than a single
-	// character.
+	// with at least 1 appearance and scenes with at least 1 character.
 	while(!finished) {
+		var charCounts = new Map();
+		var sceneCounts = new Map();
+		appearances.forEach(function(a) {
+			charCounts.set(a.character, (charCounts.get(a.character) || 0) + 1);
+			sceneCounts.set(a.scene, (sceneCounts.get(a.scene) || 0) + 1);
+		});
 		finished = true;
-		appearances = appearances.filter(filterAppearances);
-	}
-
-	// Filter appearances.
-	//
-	// TODO: this could probably be more efficient (maybe with an index https://gist.github.com/AshKyd/adc7fb024787bd543fc5)
-	function filterAppearances(appearance){
-		var counts, keep;
-
-		counts = appearances.reduce(function(c, a){
-
-			if (appearance.character === a.character) {
-				c[0]++;
-			}
-
-			if (appearance.scene === a.scene) {
-				c[1]++;
-			}
-
-			return c;
-
-		}, [0,0]);
-
-		keep = counts[0] >= 1 && counts[1] >= 1;
-		finished = finished && keep;
-
-		return keep;
+		appearances = appearances.filter(function(appearance) {
+			var keep = charCounts.get(appearance.character) >= 1 && sceneCounts.get(appearance.scene) >= 1;
+			finished = finished && keep;
+			return keep;
+		});
 	}
 
 	// Re-construct `characters` and `scenes` arrays with filtered appearances.
@@ -861,24 +844,22 @@ function computeCharacterGroups() {
 	});
 
 	// Consolidate edges into a unique set of relationships with a weighting
-	// based on how often they appear together.
-	edges = edges.reduce(function(result, edge) {
-		var resultEdge;
-
-		resultEdge = result.filter(function(resultEdge){
-			return (resultEdge.target === edge[0] || resultEdge.target === edge[1]) &&
-				(resultEdge.source === edge[0] || resultEdge.source === edge[1]);
-
-		})[0] || {source: edge[0], target: edge[1], weight: 0};
-
-		resultEdge.weight++;
-
-		if (resultEdge.weight === 1) {
-			result.push(resultEdge);
+	// based on how often they appear together (O(E) via Map).
+	var edgeMap = new Map();
+	var consolidatedEdges = [];
+	edges.forEach(function(edge) {
+		var a = edge[0];
+		var b = edge[1];
+		var key = a < b ? a + ':' + b : b + ':' + a;
+		var existing = edgeMap.get(key);
+		if (!existing) {
+			existing = { source: a, target: b, weight: 0 };
+			edgeMap.set(key, existing);
+			consolidatedEdges.push(existing);
 		}
-
-		return result;
-	}, []);
+		existing.weight++;
+	});
+	edges = consolidatedEdges;
 
 	// Generate the groups.
 	partitioner = jLouvain().nodes(nodes).edges(edges);
