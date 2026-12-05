@@ -21,14 +21,55 @@ USER_AGENT = "bramp-mcu-timeline/1.0 (https://github.com/bramp/mcu)"
 # Fields in the CSV
 NAME_FIELD = "Name"
 
+# Disambiguate mantle handoffs and multiverse variants by (character, actor)
+ACTOR_CHARACTER_OVERRIDES: dict[tuple[str, str], str] = {
+    # Mantle handoffs
+    ("Captain America", "Anthony Mackie"): "Sam Wilson",
+    ("Falcon", "Anthony Mackie"): "Sam Wilson",
+    ("Falcon", "Danny Ramirez"): "Joaquín Torres",
+    ("Black Widow", "Florence Pugh"): "Yelena Belova",
+    ("Black Panther", "Letitia Wright"): "Shuri",
+    ("Hawkeye", "Hailee Steinfeld"): "Kate Bishop",
+    ("White Tiger", "Camila Rodriguez"): "Angela Del Toro",
+    ("Muse", "Margarita Levieva"): "Heather Glenn",
+    # Multiverse variants / distinct characters sharing a codename
+    ("Captain Marvel", "Lashana Lynch"): "Maria Rambeau",
+    ("Human Torch", "Chris Evans"): "Human Torch (Earth-121698)",
+    ("Mr. Fantastic", "John Krasinski"): "Mr. Fantastic (Earth-838)",
+    ("Blade", "Wesley Snipes"): "Blade (Earth-26320)",
+    ("Elektra Natchios", "Jennifer Garner"): "Elektra (Earth-701306)",
+    ("J.A.R.V.I.S.", "James D'Arcy"): "Edwin Jarvis",
+}
+
+# Generic background / unnamed extra labels that collide across unrelated movies
+IGNORED_CHARACTERS = {
+    "Actor",
+    "Asgardian Kid",
+    "Bonnie",
+    "Charlie",
+    "Donna",
+    "John",
+    "Masked God",
+    "Nico",
+    "Pete",
+    "Security Guard",
+    "Widow",
+    "Zeus Pretty Boy",
+    "Zeusette",
+    "a member of the World Security Council",
+}
+
 # Rename characters (to a canonical name)
 CHARACTER_RENAMES = {
     "Thor Odinson": "Thor",
     "Loki Laufeyson": "Loki",
+    "Odin Borson": "Odin",
+    "Lady Sif": "Sif",
     "James Rhodes": "War Machine",
     "Iron Patriot": "War Machine",
     "Dr. Strange": "Doctor Strange",
     "Tony Stark": "Iron Man",
+    'Harold "Happy" Hogan': "Happy Hogan",
     "Steve Rogers": "Captain America",
     "Natalia Romanoff": "Black Widow",
     "Natasha Romanoff": "Black Widow",
@@ -36,6 +77,8 @@ CHARACTER_RENAMES = {
     "Drax the Destroyer": "Drax",
     "The Hulk": "Hulk",
     "Bruce Banner": "Hulk",
+    "the voice of The Hulk": "Hulk",
+    "the voice of the Hulk": "Hulk",
     "Bucky Barnes": "Winter Soldier",
     "White Wolf": "Winter Soldier",
     "Professor Erik Selvig": "Erik Selvig",
@@ -43,9 +86,51 @@ CHARACTER_RENAMES = {
     "Pietro Maximoff": "Quicksilver",
     'Thaddeus "Thunderbolt" Ross': "Thaddeus Ross",
     "Hope van Dyne": "Wasp",
+    "Stature": "Cassie Lang",
     "Rescue": "Pepper Potts",
     "Stonekeeper": "Red Skull",
     '"Scrapper 142"': "Valkyrie",
+    "King Valkyrie": "Valkyrie",
+    "T'Challa": "Black Panther",
+    'Erik "Killmonger" Stevens': "Killmonger",
+    "Mighty Thor": "Jane Foster",
+    "Crossbones": "Brock Rumlow",
+    "Agent 13": "Sharon Carter",
+    "Power Broker": "Sharon Carter",
+    'The "Mandarin"': "Trevor Slattery",
+    "M.O.D.O.K.": "Yellowjacket",
+    "The Leader": "Samuel Sterns",
+    "Scorpion": "Mac Gargan",
+    "Master Hamir": "Hamir",
+    "President Matthew Ellis": "Matthew Ellis",
+    "Ho Yinsen": "Yinsen",
+    "Raza Hamidmi al-Wazar": "Raza",
+    "Xu Shang-Chi": "Shang-Chi",
+    "Shaun": "Shang-Chi",
+    "Victor von Doom": "Doctor Doom",
+    "Void": "Sentry",
+    "US Agent": "U.S. Agent",
+    "B-15": "Hunter B-15",
+    "The Variant": "Sylvie",
+    "Sylvie Laufeydottir": "Sylvie",
+    "O.B.": "Ouroboros",
+    "Swordsman": "Jack Duquesne",
+    "Matt Murdock": "Daredevil",
+    'Michelle "MJ" Jones': "MJ",
+    "Michelle Jones": "MJ",
+    "Michelle Jones-Watson": "MJ",
+    "Mrs. Hart": "Sharon Davis",
+    '"Herb Feltman"': "Herb",
+    '"Phil Jones"': "Phil Jones",
+    '"Dottie Jones"': "Dottie Jones",
+    '"Norm Gentilucci"': "Norm",
+    '"Pietro Maximoff"': "Ralph Bohner",
+    "Dennis the Mailman": "Dennis Webber",
+    "Teen": "Billy Maximoff",
+    "William Kaplan": "Billy Maximoff",
+    "Thomas Shepherd": "Tommy Maximoff",
+    "Speed": "Tommy Maximoff",
+    'Clark "Cherry" Pitts': "Cherry",
     # Shield
     "Skye": "Daisy Johnson",
     "Quake": "Daisy Johnson",
@@ -67,6 +152,7 @@ MAINSERIES_RENAME = {
     "T'Chaka": "Black Panther",
     "M'Baku": "Black Panther",
     "Okoye": "Black Panther",
+    "Shuri": "Black Panther",
     "Vision": "Avengers",
     "Scarlet Witch": "Avengers",
     "Quicksilver": "Avengers",
@@ -76,19 +162,31 @@ MAINSERIES_RENAME = {
     "The Collector": "Guardians of the Galaxy",
     "Carina": "Guardians of the Galaxy",
     "Captain America": "Captain America",
+    "Sam Wilson": "Captain America",
+    "Winter Soldier": "Captain America",
     "Red Skull": "Captain America",
     "Iron Man": "Iron Man",
     "Mantis": "Guardians of the Galaxy",
     "Spider-Man": "Spider-Man",
     "Ned Leeds": "Spider-Man",
-    "Shuri": "Black Panther",
     "Thor": "Thor",
     "Valkyrie": "Thor",
+    "Loki": "Thor",
+    "Yelena Belova": "Black Widow",
+    "Red Guardian": "Black Widow",
+    "Captain Marvel": "Captain Marvel",
+    "Ms. Marvel": "Captain Marvel",
+    "Monica Rambeau": "Captain Marvel",
+    "Shang-Chi": "Shang-Chi",
+    "Daredevil": "Daredevil",
+    "Kingpin": "Daredevil",
+    "The Punisher": "Daredevil",
+    "Doctor Doom": "Fantastic Four",
 }
 
-# Extra info to add to the films
-EXTRA = {
-    # Netflex
+# Extra info to add to TV seasons / releases
+EXTRA: dict[str, dict[str, Any]] = {
+    # Netflix
     "Daredevil (Season 1)": {"released": "2015-04-10"},
     "Jessica Jones (Season 1)": {"released": "2015-11-20"},
     "Daredevil (Season 2)": {"released": "2016-03-18"},
@@ -100,8 +198,8 @@ EXTRA = {
     "Luke Cage (Season 2)": {"released": "2018-06-22"},
     "Iron Fist (Season 2)": {"released": "2018-09-07"},
     "Daredevil (Season 3)": {"released": "2018-10-19"},
-    "Jessica Jones (Season 3)": {"released": "2018-99-04"},  # unknown released date
-    "The Punisher (Season 2)": {"released": "2019-99-03"},  # unknown released date
+    "The Punisher (Season 2)": {"released": "2019-01-18"},
+    "Jessica Jones (Season 3)": {"released": "2019-06-14"},
     # ABC
     "Agents of S.H.I.E.L.D. (Season 1)": {"released": "2013-09-24"},
     "Agents of S.H.I.E.L.D. (Season 2)": {"released": "2014-09-23"},
@@ -111,6 +209,13 @@ EXTRA = {
     "Agents of S.H.I.E.L.D. (Season 4)": {"released": "2016-09-20"},
     "Inhumans (Season 1)": {"released": "2017-09-29"},
     "Agents of S.H.I.E.L.D. (Season 5)": {"released": "2017-12-01"},
+    "Agents of S.H.I.E.L.D. (Season 6)": {"released": "2019-05-10"},
+    "Agents of S.H.I.E.L.D. (Season 7)": {"released": "2020-05-27"},
+    # Disney+ multi-season overrides
+    "Loki (Season 1)": {"released": "2021-06-09", "phase": 4},
+    "Loki (Season 2)": {"released": "2023-10-05", "phase": 5},
+    "Daredevil: Born Again (Season 1)": {"released": "2025-03-04", "phase": 5},
+    "Daredevil: Born Again (Season 2)": {"released": "2026-03-24", "phase": 6},
 }
 
 
@@ -263,7 +368,13 @@ Appearance = tuple[str, int | None]
 CharacterMap = dict[str, set[Appearance]]
 
 
-def parse_tv(page: dict[str, Any], characters_map: CharacterMap | None = None) -> None:
+def parse_tv(
+    page: dict[str, Any],
+    characters_map: CharacterMap | None = None,
+    *,
+    max_season: int | None = None,
+    single_season_label: bool = True,
+) -> None:
     target = characters if characters_map is None else characters_map
     title = page["title"]
     content = get_page_content(page)
@@ -271,22 +382,31 @@ def parse_tv(page: dict[str, Any], characters_map: CharacterMap | None = None) -
     # Find the cast section ==Cast==
     cast = between(content, r"==\s*Cast\s*==\n", r"\n==[^=]")
     if cast is None:
+        cast = between(content, r"==\s*Cast\s*==\n", r"\Z")
+    if cast is None:
         raise ValueError("failed to find cast in " + title)
 
     season = 1
     while True:
+        if max_season is not None and season > max_season:
+            break
         season_cast = between(cast, rf"===\s*Season {season}\s*===\n", r"\n(===[^=]|$)")
         if season_cast is None:
-            # The very first season isn't found, so assume a single season TV show
+            # The very first season isn't found, so assume a single season TV show / special
             if season == 1:
+                season_num: int | None = 1 if single_season_label else None
                 for character, actor in parse_cast(cast):
                     character, actor = fix_character(character, actor)
-                    target.setdefault(character, set()).add((title, season))
+                    if character in IGNORED_CHARACTERS:
+                        continue
+                    target.setdefault(character, set()).add((title, season_num))
 
             break
 
         for character, actor in parse_cast(season_cast):
             character, actor = fix_character(character, actor)
+            if character in IGNORED_CHARACTERS:
+                continue
             target.setdefault(character, set()).add((title, season))
 
         season += 1
@@ -296,7 +416,9 @@ def fix_character(character: str, actor: str) -> tuple[str, str]:
     if actor == "Stan Lee":
         character = "Stan Lee"
 
-    if character in CHARACTER_RENAMES:
+    if (character, actor) in ACTOR_CHARACTER_OVERRIDES:
+        character = ACTOR_CHARACTER_OVERRIDES[(character, actor)]
+    elif character in CHARACTER_RENAMES:
         character = CHARACTER_RENAMES[character]
 
     return character, actor
@@ -312,6 +434,8 @@ def parse_film(page: dict[str, Any], characters_map: CharacterMap | None = None)
 
     for character, actor in parse_cast(cast):
         character, actor = fix_character(character, actor)
+        if character in IGNORED_CHARACTERS:
+            continue
         target.setdefault(character, set()).add((title, None))
 
 
@@ -334,6 +458,8 @@ def filmTitle(film: str) -> str:
     film = film.replace(" (film)", "")
     film = film.replace(" (Netflix series)", "")
     film = film.replace(" (TV series)", "")
+    film = film.replace(" (Disney+ series)", "")
+    film = film.replace(" (Disney+ Special)", "")
     return film
 
 
@@ -364,18 +490,21 @@ def build_json_data(
                 "characters": [],
             }
 
-            if season:
-                json_film["series"] = title
-                json_film["season"] = season
-
-            # Find the movie in the film_index
-            f = next((f for f in films_index if f[NAME_FIELD] == wiki_title), None)
+            # Find the entry in the films_index
+            f = next((row for row in films_index if row[NAME_FIELD] == wiki_title), None)
             if not f:
                 raise ValueError("failed to find film " + wiki_title)
+
+            if season and "Series" not in f:
+                json_film["series"] = title
+            if season:
+                json_film["season"] = season
 
             # Adds additional information, such as order, series, etc
             for key, value in f.items():
                 key = key.lower()
+                if key == "maxseason":
+                    continue
                 if key not in json_film:
                     if tryInt(value):
                         json_film[key] = int(value)
@@ -399,7 +528,7 @@ def build_json_data(
         series = sorted(series_counts.items(), key=lambda x: (x[1], x[0]), reverse=True)
         mainseries = series[0][0]
 
-        if corpus == "film":  # TODO Change to 'if has series'
+        if corpus in ("film", "all"):  # TODO Change to 'if has series'
             # Skip characters who don't cross series
             # TODO Filter this client side
             if len(series) <= 1:
@@ -415,7 +544,7 @@ def build_json_data(
                 mainseries = MAINSERIES_RENAME[character]
 
         else:
-            # Skip characters who aren't in more than one season
+            # Skip characters who aren't in more than one season / entry
             if len(films) <= 1:
                 eprint(f"discarding {character} from {sorted(films)}")
                 continue
@@ -423,6 +552,9 @@ def build_json_data(
             # If The Defenders is #1 make sure there isn't a more specific show with an equal score
             if mainseries == "The Defenders" and len(series) > 1 and series[0][1] == series[1][1]:
                 mainseries = series[1][0]
+
+            if character in MAINSERIES_RENAME and corpus == "disney":
+                mainseries = MAINSERIES_RENAME[character]
 
         json_characters.append(
             {
@@ -459,36 +591,64 @@ def output_json(
 characters: CharacterMap = {}
 
 
-def main() -> None:
-    if len(sys.argv) < 2:
-        print(f"{sys.argv[0]} <csv file>")
-        sys.exit(0)
-
-    filename = sys.argv[1]
+def load_csv_corpus(
+    filename: str,
+    characters_map: CharacterMap,
+) -> tuple[str, list[dict[str, str]]]:
     films: list[dict[str, str]] = []
     with open(filename, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             films.append(row)
 
-    corpus = os.path.splitext(filename)[0]
+    corpus = os.path.splitext(os.path.basename(filename))[0]
     if corpus == "film":
-        parser = parse_film
-    elif corpus in ("abc", "netflix"):
-        parser = parse_tv
+        for film in films:
+            with fetch_wiki_json(film[NAME_FIELD]) as page:
+                parse_wiki_json(page, lambda p: parse_film(p, characters_map))
+        # Ensure Stan Lee is in all Infinity Saga movies through Avengers: Endgame
+        for film in films:
+            if film.get("Released", "") <= "2019-04-27":
+                characters_map.setdefault("Stan Lee", set()).add((film[NAME_FIELD], None))
+    elif corpus in ("abc", "netflix", "disney"):
+        single_label = corpus in ("abc", "netflix")
+        for film in films:
+            max_season = int(film["MaxSeason"]) if film.get("MaxSeason") else None
+
+            def _tv_parser(
+                page: dict[str, Any],
+                ms: int | None = max_season,
+            ) -> None:
+                parse_tv(
+                    page,
+                    characters_map,
+                    max_season=ms,
+                    single_season_label=single_label,
+                )
+
+            with fetch_wiki_json(film[NAME_FIELD]) as page:
+                parse_wiki_json(page, _tv_parser)
     else:
         raise ValueError(f"Invalid corpus {corpus}")
 
+    return corpus, films
+
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        print(f"{sys.argv[0]} <csv file> [<csv file> ...]")
+        sys.exit(0)
+
     characters.clear()
-    for film in films:
-        with fetch_wiki_json(film[NAME_FIELD]) as page:
-            parse_wiki_json(page, parser)
+    filenames = sys.argv[1:]
+    all_films: list[dict[str, str]] = []
+    corpora: list[str] = []
+    for filename in filenames:
+        corpus_name, films = load_csv_corpus(filename, characters)
+        corpora.append(corpus_name)
+        all_films.extend(films)
 
-    if corpus == "film":
-        # Ensure Stan Lee is in all the movies (Phases 1-3 through Avengers: Endgame)
-        for film in films:
-            characters.setdefault("Stan Lee", set()).add((film["Name"], None))
-
-    output_json(corpus, films, characters)
+    corpus = corpora[0] if len(corpora) == 1 else "all"
+    output_json(corpus, all_films, characters)
 
 
 if __name__ == "__main__":

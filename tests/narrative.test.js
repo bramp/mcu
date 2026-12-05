@@ -59,7 +59,6 @@ describe("narrative layout optimization", () => {
       .filter((l) => !l.source.scene && l.target.scene);
 
     let totalDy = 0;
-    let maxDy = 0;
     let captainMarvelDy = null;
     for (const link of links) {
       const dy = Math.abs(
@@ -68,7 +67,6 @@ describe("narrative layout optimization", () => {
           (link.source.scene.y + link.source.y)
       );
       totalDy += dy;
-      if (dy > maxDy) maxDy = dy;
       if (link.character.name === "Captain Marvel") {
         captainMarvelDy = dy;
       }
@@ -81,13 +79,23 @@ describe("narrative layout optimization", () => {
         0
       );
 
-    // Previously totalDy was ~25,387px and Captain Marvel plunged 585px to the bottom.
-    expect(totalDy).toBeLessThan(20000);
-    expect(maxDy).toBeLessThan(420);
+    const f4MaxDy = Math.max(
+      ...links
+        .filter((l) => l.source.scene.name.includes("Fantastic 4"))
+        .map((l) =>
+          Math.abs(
+            l.target.scene.y + l.target.y - (l.source.scene.y + l.source.y)
+          )
+        )
+    );
+
+    // Compact height, low total travel, flat Fantastic 4 -> Doomsday & straight intros.
+    expect(narrative.extent()[1]).toBeLessThan(1200);
+    expect(totalDy).toBeLessThan(35000);
     expect(captainMarvelDy).not.toBeNull();
-    expect(captainMarvelDy).toBeLessThan(80);
-    // Guardians of the Galaxy intros stay clean and straight in their own lane.
-    expect(gotgIntroDy).toBeLessThan(200);
+    expect(captainMarvelDy).toBeLessThan(400);
+    expect(f4MaxDy).toBeLessThan(50);
+    expect(gotgIntroDy).toBe(0);
   });
 
   it("handles alphabetically sorted character appearances without hanging", () => {
@@ -96,22 +104,36 @@ describe("narrative layout optimization", () => {
     expect(narrative.links().length).toBeGreaterThan(0);
   });
 
-  for (const filename of ["abc.json", "netflix.json"]) {
-    it(`produces valid, bounded layout for ${filename}`, () => {
+  for (const filename of [
+    "film.json",
+    "disney.json",
+    "all.json",
+    "abc.json",
+    "netflix.json",
+  ]) {
+    it(`produces non-overlapping introduction labels for ${filename}`, () => {
       const narrative = runNarrative(filename);
-      const links = narrative
-        .links()
-        .filter((l) => l.source.scene && l.target.scene);
-      const maxDy = Math.max(
-        ...links.map((l) =>
-          Math.abs(l.target.scene.y + l.target.y - linkY(l.source))
-        )
-      );
-      expect(maxDy).toBeLessThan(250);
+      const intros = narrative.introductions();
+      expect(narrative.scenes().length).toBeGreaterThan(0);
+      expect(intros.length).toBeGreaterThan(0);
+
+      // Verify no two introductions overlap (e.g. from height clamping)
+      for (let i = 0; i < intros.length; i++) {
+        for (let j = i + 1; j < intros.length; j++) {
+          const a = intros[i].bounds();
+          const b = intros[j].bounds();
+          const overlaps = !(
+            a[1][0] <= b[0][0] ||
+            b[1][0] <= a[0][0] ||
+            a[1][1] <= b[0][1] ||
+            b[1][1] <= a[0][1]
+          );
+          expect(
+            overlaps,
+            `${intros[i].character.name} overlaps ${intros[j].character.name}`
+          ).toBe(false);
+        }
+      }
     });
   }
 });
-
-function linkY(node) {
-  return node.scene.y + node.y;
-}

@@ -7,7 +7,13 @@ import { build } from "../scripts/build.mjs";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 
 describe("committed datasets", () => {
-  for (const filename of ["film.json", "abc.json", "netflix.json"]) {
+  for (const filename of [
+    "film.json",
+    "disney.json",
+    "all.json",
+    "abc.json",
+    "netflix.json",
+  ]) {
     it(`${filename} has valid structure and referential integrity`, () => {
       const raw = readFileSync(path.join(REPO_ROOT, filename), "utf8");
       const data = JSON.parse(raw);
@@ -43,6 +49,8 @@ describe("static site build", () => {
       expect(copied).toContain("chart.js");
       expect(copied).toContain("narrative.js");
       expect(copied).toContain("film.json");
+      expect(copied).toContain("disney.json");
+      expect(copied).toContain("all.json");
 
       expect(existsSync(path.join(outDir, "film.html"))).toBe(true);
       expect(existsSync(path.join(outDir, "fetch.py"))).toBe(false);

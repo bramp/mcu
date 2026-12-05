@@ -59,10 +59,16 @@ clean:
 cache:
 	mkdir -p cache
 
-data: film.json netflix.json abc.json
+data: film.json disney.json all.json netflix.json abc.json
 
 film.json: fetch.py film.csv cache
 	uv run python fetch.py film.csv > film.json
+
+disney.json: fetch.py disney.csv cache
+	uv run python fetch.py disney.csv > disney.json
+
+all.json: fetch.py film.csv disney.csv cache
+	uv run python fetch.py film.csv disney.csv > all.json
 
 netflix.json: fetch.py netflix.csv cache
 	uv run python fetch.py netflix.csv > netflix.json

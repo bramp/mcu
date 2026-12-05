@@ -1,0 +1,544 @@
+{
+	"characters": [
+		{
+			"name": "Agatha Harkness",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Angela Del Toro",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "BB Urich",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Benjamin Hochberg",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Billy Maximoff",
+			"films": 3,
+			"series": 3,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Buck Cashman",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Bullseye",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Casey",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Loki"
+		},
+		{
+			"name": "Cherry",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Cole North",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Connor Powell",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Daniel Blake",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Daredevil",
+			"films": 4,
+			"series": 3,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Dennis Webber",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Dottie Jones",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Echo",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Hawkeye"
+		},
+		{
+			"name": "Foggy Nelson",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Hawkeye",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Hawkeye"
+		},
+		{
+			"name": "Heather Glenn",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Herb",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Hunter B-15",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Loki"
+		},
+		{
+			"name": "Jack Duquesne",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Josie",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Karen Page",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Kingpin",
+			"films": 4,
+			"series": 3,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Kirsten McDuffie",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Loki",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Miss Minutes",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Loki"
+		},
+		{
+			"name": "Mobius M. Mobius",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Loki"
+		},
+		{
+			"name": "Norm",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "P. Cleary",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Wonder Man"
+		},
+		{
+			"name": "Phil Jones",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Ralph Bohner",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Ravonna Renslayer",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Loki"
+		},
+		{
+			"name": "Sharon Davis",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Sheila Rivera",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Soledad Ayala",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Sylvie",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Loki"
+		},
+		{
+			"name": "The Punisher",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Tommy Maximoff",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Vanessa Fisk",
+			"films": 2,
+			"series": 1,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Vision",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "War Machine",
+			"films": 2,
+			"series": 2,
+			"mainseries": "The Falcon and the Winter Soldier"
+		},
+		{
+			"name": "William Lopez",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Hawkeye"
+		},
+		{
+			"name": "Yusuf Khan",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Ms. Marvel"
+		}
+	],
+	"films": [
+		{
+			"name": "WandaVision",
+			"wiki": "WandaVision",
+			"characters": [
+				"Vision",
+				"Agatha Harkness",
+				"Ralph Bohner",
+				"Sharon Davis",
+				"Norm",
+				"Phil Jones",
+				"Dottie Jones",
+				"Herb",
+				"Billy Maximoff",
+				"Tommy Maximoff",
+				"Dennis Webber"
+			],
+			"series": "WandaVision",
+			"phase": 4,
+			"released": "2021-01-15"
+		},
+		{
+			"name": "The Falcon and the Winter Soldier",
+			"wiki": "The Falcon and the Winter Soldier",
+			"characters": [
+				"War Machine"
+			],
+			"series": "The Falcon and the Winter Soldier",
+			"phase": 4,
+			"released": "2021-03-19"
+		},
+		{
+			"name": "Loki (Season 1)",
+			"wiki": "Loki (Disney+ series)",
+			"characters": [
+				"Loki",
+				"Sylvie",
+				"Mobius M. Mobius",
+				"Ravonna Renslayer",
+				"Hunter B-15",
+				"Casey",
+				"Miss Minutes"
+			],
+			"season": 1,
+			"series": "Loki",
+			"phase": 4,
+			"released": "2021-06-09"
+		},
+		{
+			"name": "Hawkeye",
+			"wiki": "Hawkeye (Disney+ series)",
+			"characters": [
+				"Hawkeye",
+				"Jack Duquesne",
+				"Echo",
+				"William Lopez",
+				"Kingpin"
+			],
+			"series": "Hawkeye",
+			"phase": 4,
+			"released": "2021-11-24"
+		},
+		{
+			"name": "Moon Knight",
+			"wiki": "Moon Knight (Disney+ series)",
+			"characters": [],
+			"series": "Moon Knight",
+			"phase": 4,
+			"released": "2022-03-30"
+		},
+		{
+			"name": "Ms. Marvel",
+			"wiki": "Ms. Marvel (Disney+ series)",
+			"characters": [
+				"Yusuf Khan",
+				"P. Cleary"
+			],
+			"series": "Ms. Marvel",
+			"phase": 4,
+			"released": "2022-06-08"
+		},
+		{
+			"name": "She-Hulk: Attorney at Law",
+			"wiki": "She-Hulk: Attorney at Law",
+			"characters": [
+				"Daredevil"
+			],
+			"series": "She-Hulk",
+			"phase": 4,
+			"released": "2022-08-18"
+		},
+		{
+			"name": "Werewolf by Night",
+			"wiki": "Werewolf by Night (Disney+ Special)",
+			"characters": [],
+			"series": "Werewolf by Night",
+			"phase": 4,
+			"released": "2022-10-07"
+		},
+		{
+			"name": "The Guardians of the Galaxy Holiday Special",
+			"wiki": "The Guardians of the Galaxy Holiday Special",
+			"characters": [],
+			"series": "Guardians of the Galaxy",
+			"phase": 4,
+			"released": "2022-11-25"
+		},
+		{
+			"name": "Secret Invasion",
+			"wiki": "Secret Invasion",
+			"characters": [
+				"War Machine"
+			],
+			"series": "Secret Invasion",
+			"phase": 5,
+			"released": "2023-06-21"
+		},
+		{
+			"name": "Loki (Season 2)",
+			"wiki": "Loki (Disney+ series)",
+			"characters": [
+				"Loki",
+				"Sylvie",
+				"Mobius M. Mobius",
+				"Ravonna Renslayer",
+				"Hunter B-15",
+				"Casey",
+				"Miss Minutes"
+			],
+			"season": 2,
+			"series": "Loki",
+			"phase": 5,
+			"released": "2023-10-05"
+		},
+		{
+			"name": "Echo",
+			"wiki": "Echo (Disney+ series)",
+			"characters": [
+				"Hawkeye",
+				"Echo",
+				"William Lopez",
+				"Kingpin",
+				"Daredevil"
+			],
+			"series": "Echo",
+			"phase": 5,
+			"released": "2024-01-09"
+		},
+		{
+			"name": "Agatha All Along",
+			"wiki": "Agatha All Along",
+			"characters": [
+				"Agatha Harkness",
+				"Ralph Bohner",
+				"Sharon Davis",
+				"Norm",
+				"Phil Jones",
+				"Dottie Jones",
+				"Herb",
+				"Billy Maximoff",
+				"Dennis Webber"
+			],
+			"series": "Agatha All Along",
+			"phase": 5,
+			"released": "2024-09-18"
+		},
+		{
+			"name": "Daredevil: Born Again (Season 1)",
+			"wiki": "Daredevil: Born Again",
+			"characters": [
+				"Jack Duquesne",
+				"Kingpin",
+				"Yusuf Khan",
+				"Daredevil",
+				"Heather Glenn",
+				"Karen Page",
+				"Foggy Nelson",
+				"Bullseye",
+				"Sheila Rivera",
+				"Kirsten McDuffie",
+				"BB Urich",
+				"Buck Cashman",
+				"Cherry",
+				"Daniel Blake",
+				"Vanessa Fisk",
+				"The Punisher",
+				"Angela Del Toro",
+				"Soledad Ayala",
+				"Connor Powell",
+				"Cole North",
+				"Josie",
+				"Benjamin Hochberg"
+			],
+			"season": 1,
+			"series": "Daredevil",
+			"phase": 5,
+			"released": "2025-03-04"
+		},
+		{
+			"name": "Ironheart",
+			"wiki": "Ironheart (Disney+ series)",
+			"characters": [],
+			"series": "Ironheart",
+			"phase": 5,
+			"released": "2025-06-24"
+		},
+		{
+			"name": "Wonder Man",
+			"wiki": "Wonder Man (Disney+ series)",
+			"characters": [
+				"P. Cleary"
+			],
+			"series": "Wonder Man",
+			"phase": 6,
+			"released": "2026-01-27"
+		},
+		{
+			"name": "Daredevil: Born Again (Season 2)",
+			"wiki": "Daredevil: Born Again",
+			"characters": [
+				"Jack Duquesne",
+				"Kingpin",
+				"Daredevil",
+				"Heather Glenn",
+				"Karen Page",
+				"Foggy Nelson",
+				"Bullseye",
+				"Sheila Rivera",
+				"Kirsten McDuffie",
+				"BB Urich",
+				"Buck Cashman",
+				"Cherry",
+				"Daniel Blake",
+				"Vanessa Fisk",
+				"Angela Del Toro",
+				"Soledad Ayala",
+				"Connor Powell",
+				"Cole North",
+				"Josie",
+				"Benjamin Hochberg"
+			],
+			"season": 2,
+			"series": "Daredevil",
+			"phase": 6,
+			"released": "2026-03-24"
+		},
+		{
+			"name": "The Punisher: One Last Kill",
+			"wiki": "The Punisher: One Last Kill",
+			"characters": [
+				"Karen Page",
+				"The Punisher"
+			],
+			"series": "The Punisher",
+			"phase": 6,
+			"released": "2026-05-12"
+		},
+		{
+			"name": "VisionQuest",
+			"wiki": "VisionQuest",
+			"characters": [
+				"Vision",
+				"Billy Maximoff",
+				"Tommy Maximoff"
+			],
+			"series": "VisionQuest",
+			"phase": 6,
+			"released": "2026-10-13"
+		}
+	]
+}

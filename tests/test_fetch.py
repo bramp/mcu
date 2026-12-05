@@ -120,6 +120,18 @@ def test_fix_character_renames_and_stan_lee() -> None:
     )
     assert fetch.fix_character("Bruce Banner", "Mark Ruffalo") == ("Hulk", "Mark Ruffalo")
     assert fetch.fix_character("Rescue", "Gwyneth Paltrow") == ("Pepper Potts", "Gwyneth Paltrow")
+    assert fetch.fix_character("Captain America", "Anthony Mackie") == (
+        "Sam Wilson",
+        "Anthony Mackie",
+    )
+    assert fetch.fix_character("Black Widow", "Florence Pugh") == (
+        "Yelena Belova",
+        "Florence Pugh",
+    )
+    assert fetch.fix_character("Black Panther", "Letitia Wright") == (
+        "Shuri",
+        "Letitia Wright",
+    )
     assert fetch.fix_character("Security Guard", "Stan Lee") == ("Stan Lee", "Stan Lee")
     assert fetch.fix_character("Nick Fury", "Samuel L. Jackson") == (
         "Nick Fury",
@@ -183,11 +195,15 @@ def test_film_title_helpers() -> None:
     assert fetch.filmTitle("Iron Man (film)") == "Iron Man"
     assert fetch.filmTitle("Daredevil (Netflix series)") == "Daredevil"
     assert fetch.filmTitle("Inhumans (TV series)") == "Inhumans"
+    assert fetch.filmTitle("Loki (Disney+ series)") == "Loki"
+    assert fetch.filmTitle("Werewolf by Night (Disney+ Special)") == "Werewolf by Night"
     assert fetch.filmSeasonTitle("Daredevil (Netflix series)", 2) == "Daredevil (Season 2)"
     assert fetch.filmSeasonTitle("Iron Man (film)", None) == "Iron Man"
 
 
-@pytest.mark.parametrize("filename", ["film.json", "abc.json", "netflix.json"])
+@pytest.mark.parametrize(
+    "filename", ["film.json", "disney.json", "all.json", "abc.json", "netflix.json"]
+)
 def test_committed_datasets_integrity(filename: str) -> None:
     path = REPO_ROOT / filename
     data = json.loads(path.read_text(encoding="utf-8"))

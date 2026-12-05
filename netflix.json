@@ -471,6 +471,20 @@
 			"released": "2018-10-19"
 		},
 		{
+			"name": "The Punisher (Season 2)",
+			"wiki": "The Punisher (Netflix series)",
+			"characters": [
+				"Karen Page",
+				"The Punisher",
+				"Micro",
+				"Billy Russo",
+				"Dinah Madani"
+			],
+			"series": "The Punisher",
+			"season": 2,
+			"released": "2019-01-18"
+		},
+		{
 			"name": "Jessica Jones (Season 3)",
 			"wiki": "Jessica Jones (Netflix series)",
 			"characters": [
@@ -483,21 +497,7 @@
 			],
 			"series": "Jessica Jones",
 			"season": 3,
-			"released": "2018-99-04"
-		},
-		{
-			"name": "The Punisher (Season 2)",
-			"wiki": "The Punisher (Netflix series)",
-			"characters": [
-				"Karen Page",
-				"The Punisher",
-				"Micro",
-				"Billy Russo",
-				"Dinah Madani"
-			],
-			"series": "The Punisher",
-			"season": 2,
-			"released": "2019-99-03"
+			"released": "2019-06-14"
 		}
 	]
 }

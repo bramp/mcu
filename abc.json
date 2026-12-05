@@ -419,7 +419,8 @@
 				"Malachi"
 			],
 			"series": "Agents of S.H.I.E.L.D.",
-			"season": 6
+			"season": 6,
+			"released": "2019-05-10"
 		},
 		{
 			"name": "Agents of S.H.I.E.L.D. (Season 7)",
@@ -439,7 +440,8 @@
 				"Daniel Sousa"
 			],
 			"series": "Agents of S.H.I.E.L.D.",
-			"season": 7
+			"season": 7,
+			"released": "2020-05-27"
 		}
 	]
 }

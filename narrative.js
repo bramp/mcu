@@ -1135,11 +1135,11 @@ function computeScenePositions() {
 		var avg = sum/appearances.length;// + scene._padding[0];
 
 		if (orientation === 'vertical') {
-			scene.x = scene._x || Math.min(size[0], avg - scene.width/2);
+			scene.x = scene._x || avg - scene.width/2;
 			scene.y = scene._y || Math.min(size[1], scale * scene.start + labelSize[1]);
 		} else {
 			scene.x = scene._x || Math.min(size[0], scale * scene.start + labelSize[0]);
-			scene.y = scene._y || Math.min(size[1], avg - scene.height/2);
+			scene.y = scene._y || avg - scene.height/2;
 		}
 
 		if (min_y > scene.y) {
@@ -1212,11 +1212,139 @@ function optimizeVerticalLayout() {
 		});
 	}
 
+	function getIntroBox(scene) {
+		var introApps = scene.appearances.filter(function(a) {
+			return a.character.appearances[0] === a;
+		});
+		if (introApps.length === 0) {
+			return null;
+		}
+		var maxIntroW = 0;
+		var minRelY = Infinity;
+		var maxRelY = -Infinity;
+		introApps.forEach(function(a) {
+			var w = a.character._width || labelSize[0];
+			if (w > maxIntroW) {
+				maxIntroW = w;
+			}
+			var top = a.y - labelSize[1] / 2;
+			var bot = a.y + labelSize[1] / 2;
+			if (top < minRelY) {
+				minRelY = top;
+			}
+			if (bot > maxRelY) {
+				maxRelY = bot;
+			}
+		});
+		var rightX = scene.x - 0.5 * scale;
+		if (rightX - labelSize[0] < labelSize[0]) {
+			rightX = labelSize[0];
+		}
+		return { leftX: rightX - maxIntroW, rightX: rightX, minRelY: minRelY, maxRelY: maxRelY };
+	}
+
+	function alignSceneYPreservingIntroLane(scene) {
+		if (scene._y) {
+			return;
+		}
+		var sum = 0;
+		var count = 0;
+		scene.appearances.forEach(function(a) {
+			var apps = a.character.appearances;
+			var pos = apps.indexOf(a);
+			if (pos > 0) {
+				var prev = apps[pos - 1];
+				sum += (prev.scene.y + prev.y) - a.y;
+				count++;
+			}
+			if (pos < apps.length - 1) {
+				var next = apps[pos + 1];
+				sum += (next.scene.y + next.y) - a.y;
+				count++;
+			}
+		});
+		if (count === 0) {
+			return;
+		}
+
+		var desiredY = Math.round(sum / count);
+		var box = getIntroBox(scene);
+		if (box) {
+			// Avoid overlapping earlier scenes or their intro label boxes in this scene's intro zone.
+			var obstacles = [];
+			scenes.forEach(function(other) {
+				if (other === scene || other.x >= scene.x) {
+					return;
+				}
+				if (!(other.x + other.width <= box.leftX || box.rightX <= other.x)) {
+					obstacles.push({ top: other.y, bot: other.y + other.height });
+				}
+				var obIntro = getIntroBox(other);
+				if (obIntro && !(obIntro.rightX <= box.leftX || box.rightX <= obIntro.leftX)) {
+					obstacles.push({ top: other.y + obIntro.minRelY, bot: other.y + obIntro.maxRelY });
+				}
+			});
+
+			var margin = 6;
+			var guard = 0;
+			while (guard++ < 30) {
+				var hit = null;
+				for (var oi = 0; oi < obstacles.length; oi++) {
+					var ob = obstacles[oi];
+					var iTop = desiredY + box.minRelY;
+					var iBot = desiredY + box.maxRelY;
+					if (!(iBot <= ob.top || ob.bot <= iTop)) {
+						hit = ob;
+						break;
+					}
+				}
+				if (!hit) {
+					break;
+				}
+				var belowY = Math.ceil(hit.bot - box.minRelY + margin);
+				var aboveY = Math.floor(hit.top - box.maxRelY - margin);
+				var aboveClear = aboveY >= 0 && obstacles.every(function(o) {
+					return (aboveY + box.maxRelY <= o.top) || (o.bot <= aboveY + box.minRelY);
+				});
+				if (aboveClear && Math.abs(aboveY - desiredY) < Math.abs(belowY - desiredY)) {
+					desiredY = aboveY;
+				} else {
+					desiredY = belowY;
+				}
+			}
+		}
+
+		scene.y = desiredY;
+	}
+
+	function normalizeMinY() {
+		var minY = Infinity;
+		scenes.forEach(function(s) {
+			if (s.y < minY) {
+				minY = s.y;
+			}
+		});
+		if (isFinite(minY)) {
+			scenes.forEach(function(s) {
+				s.y -= minY;
+			});
+		}
+	}
+
 	var iter, sweepScenes;
-	for (iter = 0; iter < 8; iter++) {
+	for (iter = 0; iter < 10; iter++) {
+		sweepScenes = (iter % 2 === 0) ? scenes : scenes.slice().reverse();
+		sweepScenes.forEach(orderSceneAppearances);
+		// Always align scenes left-to-right so earlier scenes settle before later intro lanes check them.
+		scenes.forEach(alignSceneYPreservingIntroLane);
+		normalizeMinY();
+	}
+	for (iter = 0; iter < 4; iter++) {
 		sweepScenes = (iter % 2 === 0) ? scenes : scenes.slice().reverse();
 		sweepScenes.forEach(orderSceneAppearances);
 	}
+	scenes.forEach(alignSceneYPreservingIntroLane);
+	normalizeMinY();
 }
 
 // Introduction nodes
@@ -1262,11 +1390,11 @@ function createIntroductionNodes() {
 		}
 
 		if (orientation === 'vertical') {
-			introduction.x = appearance.character._x || Math.max(0 + labelSize[0]/2, Math.min(size[0]-labelSize[0]/2, x));
+			introduction.x = appearance.character._x || Math.max(0 + labelSize[0]/2, x);
 			introduction.y = appearance.character._y || Math.max(0, Math.min(size[1]-labelSize[1], y));
 		} else {
 			introduction.x = appearance.character._x || Math.max(0, Math.min(size[0]-labelSize[0], x));
-			introduction.y = appearance.character._y || Math.max(0 + labelSize[1]/2, Math.min(size[1]-labelSize[1]/2, y));
+			introduction.y = appearance.character._y || Math.max(0 + labelSize[1]/2, y);
 		}
 
 		introduction.width = appearance.character._width || labelSize[0];
@@ -1292,34 +1420,36 @@ function computeIntroductionPositions() {
 	// the main array's order.
 	intros = introductions.slice();
 
-	// Sort by y-axis position top to bottom.
-	intros.sort(function(a,b){
-		return a.y-b.y;
+	// Sort left-to-right first so intros to the left settle into their final
+	// positions before intros to the right check against them, then top-to-bottom.
+	intros.sort(function(a, b){
+		if (Math.abs(a.x - b.x) > 1e-6) {
+			return a.x - b.x;
+		}
+		return a.y - b.y;
 	});
 
 	// Attempt to resolve collisions.
 	intros.forEach((orientation === 'vertical') ? resolveCollisionsVertical : resolveCollisionsHorizontal);
 
 	// Resolve collisions with horizontal layout.
-	function resolveCollisionsHorizontal(introduction){
-		var collisionBounds, introBounds, collisions, left, others, amount, guard;
+	function resolveCollisionsHorizontal(introduction, idx){
+		var collisionBounds, introBounds, collisions, placed, others, amount, guard;
 
 		// Keep moving a single introduction until it no longer collides.
 		guard = 0;
 		while (guard++ < 1000) {
-			left = intros.filter(function(intro) {
-				return intro.x < introduction.x;
-			});
+			placed = intros.slice(0, idx);
 
-			collisions = collidesWith(introduction, left.concat(scenes));
+			collisions = collidesWith(introduction, placed.concat(scenes));
 
 			// No need to continue if there are no collisions.
 			if (collisions.length == 0) {
 				return;
 			}
 
-			// Select the other introductions attached to this scene, that should also be moved.
-			others = intros.filter(function(intro) {
+			// Move this introduction and any remaining lower introductions on the same scene together.
+			others = intros.slice(idx).filter(function(intro) {
 				return intro.character.appearances[0].scene == introduction.character.appearances[0].scene;
 			});
 

@@ -1,0 +1,2134 @@
+{
+	"characters": [
+		{
+			"name": "Aamir Khan",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Ms. Marvel"
+		},
+		{
+			"name": "Abomination",
+			"films": 3,
+			"series": 3,
+			"mainseries": "She-Hulk"
+		},
+		{
+			"name": "Agatha Harkness",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Alexander Pierce",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Ancient One",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Doctor Strange"
+		},
+		{
+			"name": "Ant-Man",
+			"films": 6,
+			"series": 3,
+			"mainseries": "Ant-Man"
+		},
+		{
+			"name": "Ayo",
+			"films": 4,
+			"series": 3,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "Baron Wolfgang von Strucker",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Beast",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain Marvel"
+		},
+		{
+			"name": "Betty Ross",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Hulk"
+		},
+		{
+			"name": "Billy Maximoff",
+			"films": 4,
+			"series": 4,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Black Panther",
+			"films": 5,
+			"series": 3,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "Black Widow",
+			"films": 9,
+			"series": 5,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Brock Rumlow",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Bullseye",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Cameron Klein",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Captain America",
+			"films": 12,
+			"series": 6,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Captain Marvel",
+			"films": 5,
+			"series": 4,
+			"mainseries": "Captain Marvel"
+		},
+		{
+			"name": "Carina",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Cassie Lang",
+			"films": 5,
+			"series": 2,
+			"mainseries": "Ant-Man"
+		},
+		{
+			"name": "Cindy Moon",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Cooper Barton",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Darcy Lewis",
+			"films": 4,
+			"series": 2,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Daredevil",
+			"films": 5,
+			"series": 4,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Dennis Webber",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Doctor Doom",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Fantastic Four"
+		},
+		{
+			"name": "Doctor Strange",
+			"films": 6,
+			"series": 4,
+			"mainseries": "Doctor Strange"
+		},
+		{
+			"name": "Dottie Jones",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Dr. List",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Drax",
+			"films": 7,
+			"series": 3,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "E.D.I.T.H.",
+			"films": 2,
+			"series": 2,
+			"mainseries": "VisionQuest"
+		},
+		{
+			"name": "Echo",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Hawkeye"
+		},
+		{
+			"name": "Edwin Jarvis",
+			"films": 2,
+			"series": 2,
+			"mainseries": "VisionQuest"
+		},
+		{
+			"name": "Erik Selvig",
+			"films": 5,
+			"series": 2,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Everett Ross",
+			"films": 4,
+			"series": 3,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "F.R.I.D.A.Y.",
+			"films": 6,
+			"series": 4,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "Frigga",
+			"films": 4,
+			"series": 2,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "G'iah",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Secret Invasion"
+		},
+		{
+			"name": "Gambit",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Deadpool"
+		},
+		{
+			"name": "Gamora",
+			"films": 5,
+			"series": 2,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Georges Batroc",
+			"films": 2,
+			"series": 2,
+			"mainseries": "The Falcon and the Winter Soldier"
+		},
+		{
+			"name": "Ghost",
+			"films": 3,
+			"series": 3,
+			"mainseries": "Thunderbolts"
+		},
+		{
+			"name": "Grandmaster",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Groot",
+			"films": 7,
+			"series": 3,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Hank Pym",
+			"films": 4,
+			"series": 2,
+			"mainseries": "Ant-Man"
+		},
+		{
+			"name": "Happy Hogan",
+			"films": 8,
+			"series": 4,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Harley Keener",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "Hawkeye",
+			"films": 8,
+			"series": 6,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Hawley",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Heimdall",
+			"films": 6,
+			"series": 2,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Helen",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Shang-Chi"
+		},
+		{
+			"name": "Helmut Zemo",
+			"films": 2,
+			"series": 2,
+			"mainseries": "The Falcon and the Winter Soldier"
+		},
+		{
+			"name": "Herb",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Howard Stark",
+			"films": 6,
+			"series": 4,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "Hulk",
+			"films": 11,
+			"series": 8,
+			"mainseries": "Hulk"
+		},
+		{
+			"name": "Human Torch",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Fantastic Four"
+		},
+		{
+			"name": "Hunter B-15",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Loki"
+		},
+		{
+			"name": "Invisible Woman",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Fantastic Four"
+		},
+		{
+			"name": "Iron Man",
+			"films": 11,
+			"series": 5,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "Ironheart",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Ironheart"
+		},
+		{
+			"name": "Isaiah Bradley",
+			"films": 2,
+			"series": 2,
+			"mainseries": "The Falcon and the Winter Soldier"
+		},
+		{
+			"name": "J.A.R.V.I.S.",
+			"films": 5,
+			"series": 2,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "Jack Duquesne",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Jack Rollins",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Jane Foster",
+			"films": 4,
+			"series": 2,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Janet van Dyne",
+			"films": 4,
+			"series": 2,
+			"mainseries": "Ant-Man"
+		},
+		{
+			"name": "Jasper Sitwell",
+			"films": 4,
+			"series": 3,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Jimmy Woo",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Ant-Man"
+		},
+		{
+			"name": "Joaqu\u00edn Torres",
+			"films": 3,
+			"series": 3,
+			"mainseries": "The Falcon and the Winter Soldier"
+		},
+		{
+			"name": "Karen Page",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Kate Bishop",
+			"films": 3,
+			"series": 3,
+			"mainseries": "Hawkeye"
+		},
+		{
+			"name": "Kingpin",
+			"films": 4,
+			"series": 3,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Klev",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Korath the Pursuer",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Korg",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Kraglin Obfonteri",
+			"films": 5,
+			"series": 2,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Laura Barton",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Lila Barton",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Loki",
+			"films": 10,
+			"series": 4,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Love",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "M'Baku",
+			"films": 5,
+			"series": 2,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "Mantis",
+			"films": 6,
+			"series": 3,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Maria Hill",
+			"films": 7,
+			"series": 4,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Maria Rambeau",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Captain Marvel"
+		},
+		{
+			"name": "Matthew Ellis",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "May Parker",
+			"films": 6,
+			"series": 3,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Mobius M. Mobius",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Loki"
+		},
+		{
+			"name": "Monica Rambeau",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Captain Marvel"
+		},
+		{
+			"name": "Mr. Fantastic",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Fantastic Four"
+		},
+		{
+			"name": "Ms. Marvel",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Captain Marvel"
+		},
+		{
+			"name": "Muneeba Khan",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Ms. Marvel"
+		},
+		{
+			"name": "Namor",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "Namora",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "Nathaniel Barton",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Nebula",
+			"films": 7,
+			"series": 3,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Ned Leeds",
+			"films": 6,
+			"series": 2,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Nick Fury",
+			"films": 14,
+			"series": 8,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Norm",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Okoye",
+			"films": 4,
+			"series": 2,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "P. Cleary",
+			"films": 3,
+			"series": 3,
+			"mainseries": "Wonder Man"
+		},
+		{
+			"name": "Pat Kiernan",
+			"films": 5,
+			"series": 4,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Peggy Carter",
+			"films": 6,
+			"series": 3,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Pepper Potts",
+			"films": 7,
+			"series": 3,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "Phil Coulson",
+			"films": 5,
+			"series": 4,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "Phil Jones",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Professor X",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Doctor Strange"
+		},
+		{
+			"name": "Quicksilver",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Ralph Bohner",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Ramonda",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "Raza",
+			"films": 2,
+			"series": 2,
+			"mainseries": "VisionQuest"
+		},
+		{
+			"name": "Red Guardian",
+			"films": 3,
+			"series": 3,
+			"mainseries": "Black Widow"
+		},
+		{
+			"name": "Red Skull",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Rick Mason",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Secret Invasion"
+		},
+		{
+			"name": "Rocket",
+			"films": 7,
+			"series": 3,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Roger Harrington",
+			"films": 4,
+			"series": 2,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Ronan the Accuser",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "Sally Avril",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Sam Wilson",
+			"films": 9,
+			"series": 4,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Samuel Sterns",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Hulk"
+		},
+		{
+			"name": "Scarlet Witch",
+			"films": 7,
+			"series": 4,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Senator Stern",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "Sentry",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Thunderbolts"
+		},
+		{
+			"name": "Shang-Chi",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Shang-Chi"
+		},
+		{
+			"name": "Sharon Carter",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Sharon Davis",
+			"films": 2,
+			"series": 2,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Sheila Rivera",
+			"films": 3,
+			"series": 2,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Shuri",
+			"films": 5,
+			"series": 2,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "Sif",
+			"films": 4,
+			"series": 2,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Soren",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Spider-Man",
+			"films": 7,
+			"series": 3,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Stan Lee",
+			"films": 22,
+			"series": 11,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "Star-Lord",
+			"films": 7,
+			"series": 3,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "T'Chaka",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "Talos",
+			"films": 3,
+			"series": 3,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Taskmaster",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Thunderbolts"
+		},
+		{
+			"name": "Thaddeus Ross",
+			"films": 5,
+			"series": 4,
+			"mainseries": "Hulk"
+		},
+		{
+			"name": "Thanos",
+			"films": 5,
+			"series": 2,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "The Collector",
+			"films": 3,
+			"series": 3,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "The Other",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Guardians of the Galaxy"
+		},
+		{
+			"name": "The Punisher",
+			"films": 3,
+			"series": 3,
+			"mainseries": "Daredevil"
+		},
+		{
+			"name": "Thing",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Fantastic Four"
+		},
+		{
+			"name": "Thomas Roberts",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "Thor",
+			"films": 10,
+			"series": 3,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Tiny McKeever",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "Tommy Maximoff",
+			"films": 3,
+			"series": 3,
+			"mainseries": "WandaVision"
+		},
+		{
+			"name": "Trevor Slattery",
+			"films": 3,
+			"series": 3,
+			"mainseries": "Wonder Man"
+		},
+		{
+			"name": "U.S. Agent",
+			"films": 3,
+			"series": 3,
+			"mainseries": "Thunderbolts"
+		},
+		{
+			"name": "Ultron",
+			"films": 2,
+			"series": 2,
+			"mainseries": "VisionQuest"
+		},
+		{
+			"name": "Ulysses Klaue",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Black Panther"
+		},
+		{
+			"name": "Valentina Allegra de Fontaine",
+			"films": 4,
+			"series": 4,
+			"mainseries": "Thunderbolts"
+		},
+		{
+			"name": "Valkyrie",
+			"films": 4,
+			"series": 3,
+			"mainseries": "Thor"
+		},
+		{
+			"name": "Victor Timely",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Loki"
+		},
+		{
+			"name": "Vision",
+			"films": 5,
+			"series": 4,
+			"mainseries": "Avengers"
+		},
+		{
+			"name": "War Machine",
+			"films": 10,
+			"series": 6,
+			"mainseries": "Iron Man"
+		},
+		{
+			"name": "Wasp",
+			"films": 4,
+			"series": 2,
+			"mainseries": "Ant-Man"
+		},
+		{
+			"name": "William Ginter Riva",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Spider-Man"
+		},
+		{
+			"name": "William Lopez",
+			"films": 2,
+			"series": 2,
+			"mainseries": "Hawkeye"
+		},
+		{
+			"name": "Winter Soldier",
+			"films": 11,
+			"series": 6,
+			"mainseries": "Captain America"
+		},
+		{
+			"name": "Wong",
+			"films": 7,
+			"series": 5,
+			"mainseries": "Doctor Strange"
+		},
+		{
+			"name": "Yelena Belova",
+			"films": 5,
+			"series": 5,
+			"mainseries": "Black Widow"
+		},
+		{
+			"name": "Yusuf Khan",
+			"films": 3,
+			"series": 3,
+			"mainseries": "Ms. Marvel"
+		}
+	],
+	"films": [
+		{
+			"name": "Iron Man",
+			"wiki": "Iron Man (film)",
+			"characters": [
+				"Iron Man",
+				"War Machine",
+				"Pepper Potts",
+				"Happy Hogan",
+				"J.A.R.V.I.S.",
+				"Phil Coulson",
+				"Nick Fury",
+				"Howard Stark",
+				"William Ginter Riva",
+				"Raza",
+				"Stan Lee"
+			],
+			"series": "Iron Man",
+			"phase": 1,
+			"released": "2008-05-02"
+		},
+		{
+			"name": "The Incredible Hulk",
+			"wiki": "The Incredible Hulk (film)",
+			"characters": [
+				"Iron Man",
+				"Stan Lee",
+				"Hulk",
+				"Betty Ross",
+				"Abomination",
+				"Thaddeus Ross",
+				"Samuel Sterns",
+				"Roger Harrington"
+			],
+			"series": "Hulk",
+			"phase": 1,
+			"released": "2008-06-13"
+		},
+		{
+			"name": "Iron Man 2",
+			"wiki": "Iron Man 2",
+			"characters": [
+				"Iron Man",
+				"War Machine",
+				"Pepper Potts",
+				"Happy Hogan",
+				"J.A.R.V.I.S.",
+				"Phil Coulson",
+				"Nick Fury",
+				"Howard Stark",
+				"Stan Lee",
+				"Black Widow",
+				"Senator Stern"
+			],
+			"series": "Iron Man",
+			"phase": 1,
+			"released": "2010-05-07"
+		},
+		{
+			"name": "Thor",
+			"wiki": "Thor (film)",
+			"characters": [
+				"Phil Coulson",
+				"Nick Fury",
+				"Stan Lee",
+				"Thor",
+				"Loki",
+				"Jane Foster",
+				"Sif",
+				"Erik Selvig",
+				"Heimdall",
+				"Darcy Lewis",
+				"Frigga",
+				"Jasper Sitwell",
+				"Hawkeye"
+			],
+			"series": "Thor",
+			"phase": 1,
+			"released": "2011-05-06"
+		},
+		{
+			"name": "Captain America: The First Avenger",
+			"wiki": "Captain America: The First Avenger",
+			"characters": [
+				"Nick Fury",
+				"Howard Stark",
+				"Stan Lee",
+				"Captain America",
+				"Red Skull",
+				"Winter Soldier",
+				"Peggy Carter"
+			],
+			"series": "Captain America",
+			"phase": 1,
+			"released": "2011-07-22"
+		},
+		{
+			"name": "The Avengers",
+			"wiki": "The Avengers (film)",
+			"characters": [
+				"Iron Man",
+				"Pepper Potts",
+				"J.A.R.V.I.S.",
+				"Phil Coulson",
+				"Nick Fury",
+				"Stan Lee",
+				"Hulk",
+				"Black Widow",
+				"Thor",
+				"Loki",
+				"Erik Selvig",
+				"Jasper Sitwell",
+				"Hawkeye",
+				"Captain America",
+				"Maria Hill",
+				"The Other",
+				"Hawley",
+				"Pat Kiernan",
+				"Thomas Roberts",
+				"Thanos"
+			],
+			"series": "Avengers",
+			"phase": 1,
+			"released": "2012-05-04"
+		},
+		{
+			"name": "Iron Man 3",
+			"wiki": "Iron Man 3",
+			"characters": [
+				"Iron Man",
+				"War Machine",
+				"Pepper Potts",
+				"Happy Hogan",
+				"J.A.R.V.I.S.",
+				"Stan Lee",
+				"Hulk",
+				"Pat Kiernan",
+				"Thomas Roberts",
+				"Trevor Slattery",
+				"Matthew Ellis",
+				"Harley Keener"
+			],
+			"series": "Iron Man",
+			"phase": 2,
+			"released": "2013-05-03"
+		},
+		{
+			"name": "Thor: The Dark World",
+			"wiki": "Thor: The Dark World",
+			"characters": [
+				"Stan Lee",
+				"Thor",
+				"Loki",
+				"Jane Foster",
+				"Sif",
+				"Erik Selvig",
+				"Heimdall",
+				"Darcy Lewis",
+				"Frigga",
+				"Captain America",
+				"The Collector",
+				"Carina"
+			],
+			"series": "Thor",
+			"phase": 2,
+			"released": "2013-11-08"
+		},
+		{
+			"name": "Captain America: The Winter Soldier",
+			"wiki": "Captain America: The Winter Soldier",
+			"characters": [
+				"Nick Fury",
+				"Stan Lee",
+				"Black Widow",
+				"Senator Stern",
+				"Jasper Sitwell",
+				"Captain America",
+				"Winter Soldier",
+				"Peggy Carter",
+				"Maria Hill",
+				"Hawley",
+				"Sam Wilson",
+				"Alexander Pierce",
+				"Sharon Carter",
+				"Brock Rumlow",
+				"Jack Rollins",
+				"Georges Batroc",
+				"Cameron Klein",
+				"Baron Wolfgang von Strucker",
+				"Scarlet Witch",
+				"Quicksilver",
+				"Dr. List"
+			],
+			"series": "Captain America",
+			"phase": 2,
+			"released": "2014-04-04"
+		},
+		{
+			"name": "Guardians of the Galaxy",
+			"wiki": "Guardians of the Galaxy (film)",
+			"characters": [
+				"Stan Lee",
+				"The Other",
+				"Thanos",
+				"The Collector",
+				"Carina",
+				"Star-Lord",
+				"Gamora",
+				"Drax",
+				"Groot",
+				"Rocket",
+				"Ronan the Accuser",
+				"Nebula",
+				"Korath the Pursuer",
+				"Kraglin Obfonteri"
+			],
+			"series": "Guardians of the Galaxy",
+			"phase": 2,
+			"released": "2014-08-01"
+		},
+		{
+			"name": "Avengers: Age of Ultron",
+			"wiki": "Avengers: Age of Ultron",
+			"characters": [
+				"Iron Man",
+				"War Machine",
+				"J.A.R.V.I.S.",
+				"Nick Fury",
+				"Stan Lee",
+				"Hulk",
+				"Black Widow",
+				"Thor",
+				"Erik Selvig",
+				"Heimdall",
+				"Hawkeye",
+				"Captain America",
+				"Peggy Carter",
+				"Maria Hill",
+				"Thanos",
+				"Sam Wilson",
+				"Cameron Klein",
+				"Baron Wolfgang von Strucker",
+				"Scarlet Witch",
+				"Quicksilver",
+				"Dr. List",
+				"Vision",
+				"Ultron",
+				"Ulysses Klaue",
+				"Laura Barton",
+				"Cooper Barton",
+				"Lila Barton",
+				"Nathaniel Barton",
+				"F.R.I.D.A.Y."
+			],
+			"series": "Avengers",
+			"phase": 2,
+			"released": "2015-05-01"
+		},
+		{
+			"name": "Ant-Man",
+			"wiki": "Ant-Man (film)",
+			"characters": [
+				"Howard Stark",
+				"Stan Lee",
+				"Captain America",
+				"Winter Soldier",
+				"Peggy Carter",
+				"Matthew Ellis",
+				"Sam Wilson",
+				"Ant-Man",
+				"Hank Pym",
+				"Wasp",
+				"Cassie Lang",
+				"Janet van Dyne"
+			],
+			"series": "Ant-Man",
+			"phase": 2,
+			"released": "2015-07-17"
+		},
+		{
+			"name": "Captain America: Civil War",
+			"wiki": "Captain America: Civil War",
+			"characters": [
+				"Iron Man",
+				"War Machine",
+				"Howard Stark",
+				"Stan Lee",
+				"Thaddeus Ross",
+				"Black Widow",
+				"Hawkeye",
+				"Captain America",
+				"Winter Soldier",
+				"Sam Wilson",
+				"Sharon Carter",
+				"Brock Rumlow",
+				"Scarlet Witch",
+				"Vision",
+				"F.R.I.D.A.Y.",
+				"Ant-Man",
+				"Black Panther",
+				"Spider-Man",
+				"Helmut Zemo",
+				"Everett Ross",
+				"May Parker",
+				"T'Chaka",
+				"Ayo"
+			],
+			"series": "Captain America",
+			"phase": 3,
+			"released": "2016-05-06"
+		},
+		{
+			"name": "Doctor Strange",
+			"wiki": "Doctor Strange (film)",
+			"characters": [
+				"Stan Lee",
+				"Thor",
+				"Pat Kiernan",
+				"Doctor Strange",
+				"Wong",
+				"Ancient One"
+			],
+			"series": "Doctor Strange",
+			"phase": 3,
+			"released": "2016-11-04"
+		},
+		{
+			"name": "Guardians of the Galaxy Vol. 2",
+			"wiki": "Guardians of the Galaxy Vol. 2",
+			"characters": [
+				"Stan Lee",
+				"Star-Lord",
+				"Gamora",
+				"Drax",
+				"Groot",
+				"Rocket",
+				"Nebula",
+				"Kraglin Obfonteri",
+				"Mantis",
+				"Grandmaster"
+			],
+			"series": "Guardians of the Galaxy",
+			"phase": 3,
+			"released": "2017-05-05"
+		},
+		{
+			"name": "Spider-Man: Homecoming",
+			"wiki": "Spider-Man: Homecoming",
+			"characters": [
+				"Iron Man",
+				"Pepper Potts",
+				"Happy Hogan",
+				"Stan Lee",
+				"Roger Harrington",
+				"Captain America",
+				"F.R.I.D.A.Y.",
+				"Spider-Man",
+				"May Parker",
+				"Ned Leeds",
+				"Cindy Moon",
+				"Sally Avril",
+				"Tiny McKeever",
+				"Klev"
+			],
+			"series": "Spider-Man",
+			"phase": 3,
+			"released": "2017-07-07"
+		},
+		{
+			"name": "Thor: Ragnarok",
+			"wiki": "Thor: Ragnarok",
+			"characters": [
+				"Stan Lee",
+				"Hulk",
+				"Thor",
+				"Loki",
+				"Heimdall",
+				"Doctor Strange",
+				"Grandmaster",
+				"Valkyrie",
+				"Korg"
+			],
+			"series": "Thor",
+			"phase": 3,
+			"released": "2017-11-03"
+		},
+		{
+			"name": "Black Panther",
+			"wiki": "Black Panther (film)",
+			"characters": [
+				"Stan Lee",
+				"Winter Soldier",
+				"Ulysses Klaue",
+				"Black Panther",
+				"Everett Ross",
+				"T'Chaka",
+				"Ayo",
+				"Okoye",
+				"Shuri",
+				"M'Baku",
+				"Ramonda"
+			],
+			"series": "Black Panther",
+			"phase": 3,
+			"released": "2018-02-16"
+		},
+		{
+			"name": "Avengers: Infinity War",
+			"wiki": "Avengers: Infinity War",
+			"characters": [
+				"Iron Man",
+				"War Machine",
+				"Pepper Potts",
+				"Nick Fury",
+				"Stan Lee",
+				"Hulk",
+				"Thaddeus Ross",
+				"Black Widow",
+				"Thor",
+				"Loki",
+				"Heimdall",
+				"Captain America",
+				"Red Skull",
+				"Winter Soldier",
+				"Maria Hill",
+				"Thanos",
+				"The Collector",
+				"Sam Wilson",
+				"Scarlet Witch",
+				"Star-Lord",
+				"Gamora",
+				"Drax",
+				"Groot",
+				"Rocket",
+				"Nebula",
+				"Vision",
+				"F.R.I.D.A.Y.",
+				"Black Panther",
+				"Spider-Man",
+				"Doctor Strange",
+				"Wong",
+				"Mantis",
+				"Ned Leeds",
+				"Cindy Moon",
+				"Sally Avril",
+				"Tiny McKeever",
+				"Okoye",
+				"Shuri",
+				"M'Baku"
+			],
+			"series": "Avengers",
+			"phase": 3,
+			"released": "2018-04-27"
+		},
+		{
+			"name": "Ant-Man and the Wasp",
+			"wiki": "Ant-Man and the Wasp",
+			"characters": [
+				"Stan Lee",
+				"Ant-Man",
+				"Hank Pym",
+				"Wasp",
+				"Cassie Lang",
+				"Janet van Dyne",
+				"Ghost",
+				"Jimmy Woo"
+			],
+			"series": "Ant-Man",
+			"phase": 3,
+			"released": "2018-07-06"
+		},
+		{
+			"name": "Captain Marvel",
+			"wiki": "Captain Marvel (film)",
+			"characters": [
+				"War Machine",
+				"Phil Coulson",
+				"Nick Fury",
+				"Stan Lee",
+				"Hulk",
+				"Black Widow",
+				"Captain America",
+				"Ronan the Accuser",
+				"Korath the Pursuer",
+				"Captain Marvel",
+				"Talos",
+				"Maria Rambeau",
+				"Monica Rambeau",
+				"Soren",
+				"G'iah"
+			],
+			"series": "Captain Marvel",
+			"phase": 3,
+			"released": "2019-03-08"
+		},
+		{
+			"name": "Avengers: Endgame",
+			"wiki": "Avengers: Endgame",
+			"characters": [
+				"Iron Man",
+				"War Machine",
+				"Pepper Potts",
+				"Happy Hogan",
+				"Nick Fury",
+				"Howard Stark",
+				"Stan Lee",
+				"Hulk",
+				"Thaddeus Ross",
+				"Black Widow",
+				"Thor",
+				"Loki",
+				"Jane Foster",
+				"Frigga",
+				"Jasper Sitwell",
+				"Hawkeye",
+				"Captain America",
+				"Red Skull",
+				"Winter Soldier",
+				"Peggy Carter",
+				"Maria Hill",
+				"Thanos",
+				"Harley Keener",
+				"Sam Wilson",
+				"Alexander Pierce",
+				"Brock Rumlow",
+				"Jack Rollins",
+				"Scarlet Witch",
+				"Star-Lord",
+				"Gamora",
+				"Drax",
+				"Groot",
+				"Rocket",
+				"Nebula",
+				"Laura Barton",
+				"Cooper Barton",
+				"Lila Barton",
+				"Nathaniel Barton",
+				"F.R.I.D.A.Y.",
+				"Ant-Man",
+				"Hank Pym",
+				"Wasp",
+				"Cassie Lang",
+				"Janet van Dyne",
+				"Black Panther",
+				"Spider-Man",
+				"May Parker",
+				"Doctor Strange",
+				"Wong",
+				"Ancient One",
+				"Mantis",
+				"Ned Leeds",
+				"Valkyrie",
+				"Korg",
+				"Okoye",
+				"Shuri",
+				"M'Baku",
+				"Ramonda",
+				"Captain Marvel",
+				"Edwin Jarvis"
+			],
+			"series": "Avengers",
+			"phase": 3,
+			"released": "2019-04-27"
+		},
+		{
+			"name": "Spider-Man: Far From Home",
+			"wiki": "Spider-Man: Far From Home",
+			"characters": [
+				"Iron Man",
+				"Happy Hogan",
+				"Nick Fury",
+				"William Ginter Riva",
+				"Roger Harrington",
+				"Maria Hill",
+				"Pat Kiernan",
+				"Spider-Man",
+				"May Parker",
+				"Ned Leeds",
+				"Talos",
+				"Soren",
+				"E.D.I.T.H."
+			],
+			"series": "Spider-Man",
+			"phase": 3,
+			"released": "2019-07-02"
+		},
+		{
+			"name": "WandaVision",
+			"wiki": "WandaVision",
+			"characters": [
+				"Darcy Lewis",
+				"Scarlet Witch",
+				"Vision",
+				"Jimmy Woo",
+				"Monica Rambeau",
+				"Tommy Maximoff",
+				"Billy Maximoff",
+				"Agatha Harkness",
+				"Ralph Bohner",
+				"Sharon Davis",
+				"Norm",
+				"Phil Jones",
+				"Dottie Jones",
+				"Herb",
+				"Dennis Webber"
+			],
+			"series": "WandaVision",
+			"phase": 4,
+			"released": "2021-01-15"
+		},
+		{
+			"name": "The Falcon and the Winter Soldier",
+			"wiki": "The Falcon and the Winter Soldier",
+			"characters": [
+				"War Machine",
+				"Winter Soldier",
+				"Sam Wilson",
+				"Sharon Carter",
+				"Georges Batroc",
+				"Helmut Zemo",
+				"Ayo",
+				"Valentina Allegra de Fontaine",
+				"Joaqu\u00edn Torres",
+				"Isaiah Bradley",
+				"U.S. Agent"
+			],
+			"series": "The Falcon and the Winter Soldier",
+			"phase": 4,
+			"released": "2021-03-19"
+		},
+		{
+			"name": "Loki (Season 1)",
+			"wiki": "Loki (Disney+ series)",
+			"characters": [
+				"Loki",
+				"Sif",
+				"Mobius M. Mobius",
+				"Hunter B-15"
+			],
+			"season": 1,
+			"series": "Loki",
+			"phase": 4,
+			"released": "2021-06-09"
+		},
+		{
+			"name": "Black Widow",
+			"wiki": "Black Widow (film)",
+			"characters": [
+				"Thaddeus Ross",
+				"Black Widow",
+				"Hawkeye",
+				"Yelena Belova",
+				"Red Guardian",
+				"Taskmaster",
+				"Rick Mason",
+				"Helen",
+				"Valentina Allegra de Fontaine"
+			],
+			"series": "Black Widow",
+			"phase": 4,
+			"released": "2021-07-09"
+		},
+		{
+			"name": "Shang-Chi and the Legend of the Ten Rings",
+			"wiki": "Shang-Chi and the Legend of the Ten Rings",
+			"characters": [
+				"Hulk",
+				"Abomination",
+				"Trevor Slattery",
+				"Wong",
+				"Klev",
+				"Captain Marvel",
+				"Helen",
+				"Shang-Chi"
+			],
+			"series": "Shang-Chi",
+			"phase": 4,
+			"released": "2021-09-03"
+		},
+		{
+			"name": "Eternals",
+			"wiki": "Eternals (film)",
+			"characters": [],
+			"series": "Eternals",
+			"phase": 4,
+			"released": "2021-11-05"
+		},
+		{
+			"name": "Hawkeye",
+			"wiki": "Hawkeye (Disney+ series)",
+			"characters": [
+				"Hawkeye",
+				"Laura Barton",
+				"Cooper Barton",
+				"Lila Barton",
+				"Nathaniel Barton",
+				"Yelena Belova",
+				"Kate Bishop",
+				"Jack Duquesne",
+				"Echo",
+				"William Lopez",
+				"Kingpin"
+			],
+			"series": "Hawkeye",
+			"phase": 4,
+			"released": "2021-11-24"
+		},
+		{
+			"name": "Spider-Man: No Way Home",
+			"wiki": "Spider-Man: No Way Home",
+			"characters": [
+				"Happy Hogan",
+				"Roger Harrington",
+				"Pat Kiernan",
+				"Spider-Man",
+				"May Parker",
+				"Doctor Strange",
+				"Wong",
+				"Ned Leeds",
+				"P. Cleary",
+				"Daredevil"
+			],
+			"series": "Spider-Man",
+			"phase": 4,
+			"released": "2021-12-17"
+		},
+		{
+			"name": "Moon Knight",
+			"wiki": "Moon Knight (Disney+ series)",
+			"characters": [],
+			"series": "Moon Knight",
+			"phase": 4,
+			"released": "2022-03-30"
+		},
+		{
+			"name": "Doctor Strange in the Multiverse of Madness",
+			"wiki": "Doctor Strange in the Multiverse of Madness",
+			"characters": [
+				"Scarlet Witch",
+				"Doctor Strange",
+				"Wong",
+				"Maria Rambeau",
+				"Tommy Maximoff",
+				"Billy Maximoff",
+				"Professor X"
+			],
+			"series": "Doctor Strange",
+			"phase": 4,
+			"released": "2022-05-06"
+		},
+		{
+			"name": "Ms. Marvel",
+			"wiki": "Ms. Marvel (Disney+ series)",
+			"characters": [
+				"Captain Marvel",
+				"P. Cleary",
+				"Ms. Marvel",
+				"Muneeba Khan",
+				"Yusuf Khan",
+				"Aamir Khan"
+			],
+			"series": "Ms. Marvel",
+			"phase": 4,
+			"released": "2022-06-08"
+		},
+		{
+			"name": "Thor: Love and Thunder",
+			"wiki": "Thor: Love and Thunder",
+			"characters": [
+				"Thor",
+				"Jane Foster",
+				"Sif",
+				"Erik Selvig",
+				"Heimdall",
+				"Darcy Lewis",
+				"Frigga",
+				"Star-Lord",
+				"Drax",
+				"Groot",
+				"Rocket",
+				"Nebula",
+				"Kraglin Obfonteri",
+				"Mantis",
+				"Valkyrie",
+				"Korg",
+				"Love"
+			],
+			"series": "Thor",
+			"phase": 4,
+			"released": "2022-07-08"
+		},
+		{
+			"name": "She-Hulk: Attorney at Law",
+			"wiki": "She-Hulk: Attorney at Law",
+			"characters": [
+				"Hulk",
+				"Abomination",
+				"Wong",
+				"Daredevil"
+			],
+			"series": "She-Hulk",
+			"phase": 4,
+			"released": "2022-08-18"
+		},
+		{
+			"name": "Werewolf by Night",
+			"wiki": "Werewolf by Night (Disney+ Special)",
+			"characters": [],
+			"series": "Werewolf by Night",
+			"phase": 4,
+			"released": "2022-10-07"
+		},
+		{
+			"name": "Black Panther: Wakanda Forever",
+			"wiki": "Black Panther: Wakanda Forever",
+			"characters": [
+				"Black Panther",
+				"Everett Ross",
+				"Ayo",
+				"Okoye",
+				"Shuri",
+				"M'Baku",
+				"Ramonda",
+				"Valentina Allegra de Fontaine",
+				"Namor",
+				"Ironheart",
+				"Namora"
+			],
+			"series": "Black Panther",
+			"phase": 4,
+			"released": "2022-11-11"
+		},
+		{
+			"name": "The Guardians of the Galaxy Holiday Special",
+			"wiki": "The Guardians of the Galaxy Holiday Special",
+			"characters": [
+				"Star-Lord",
+				"Drax",
+				"Groot",
+				"Rocket",
+				"Nebula",
+				"Kraglin Obfonteri",
+				"Mantis"
+			],
+			"series": "Guardians of the Galaxy",
+			"phase": 4,
+			"released": "2022-11-25"
+		},
+		{
+			"name": "Ant-Man and the Wasp: Quantumania",
+			"wiki": "Ant-Man and the Wasp: Quantumania",
+			"characters": [
+				"Loki",
+				"Ant-Man",
+				"Hank Pym",
+				"Wasp",
+				"Cassie Lang",
+				"Janet van Dyne",
+				"Jimmy Woo",
+				"Victor Timely",
+				"Mobius M. Mobius"
+			],
+			"series": "Ant-Man",
+			"phase": 5,
+			"released": "2023-02-17"
+		},
+		{
+			"name": "Guardians of the Galaxy Vol. 3",
+			"wiki": "Guardians of the Galaxy Vol. 3",
+			"characters": [
+				"Star-Lord",
+				"Gamora",
+				"Drax",
+				"Groot",
+				"Rocket",
+				"Nebula",
+				"Kraglin Obfonteri",
+				"Mantis"
+			],
+			"series": "Guardians of the Galaxy",
+			"phase": 5,
+			"released": "2023-05-05"
+		},
+		{
+			"name": "Secret Invasion",
+			"wiki": "Secret Invasion",
+			"characters": [
+				"War Machine",
+				"Nick Fury",
+				"Maria Hill",
+				"Everett Ross",
+				"Talos",
+				"G'iah",
+				"Rick Mason"
+			],
+			"series": "Secret Invasion",
+			"phase": 5,
+			"released": "2023-06-21"
+		},
+		{
+			"name": "Loki (Season 2)",
+			"wiki": "Loki (Disney+ series)",
+			"characters": [
+				"Loki",
+				"Victor Timely",
+				"Mobius M. Mobius",
+				"Hunter B-15"
+			],
+			"season": 2,
+			"series": "Loki",
+			"phase": 5,
+			"released": "2023-10-05"
+		},
+		{
+			"name": "The Marvels",
+			"wiki": "The Marvels",
+			"characters": [
+				"Nick Fury",
+				"Valkyrie",
+				"Captain Marvel",
+				"Maria Rambeau",
+				"Monica Rambeau",
+				"Ms. Marvel",
+				"Muneeba Khan",
+				"Yusuf Khan",
+				"Aamir Khan",
+				"Kate Bishop",
+				"Beast"
+			],
+			"series": "Captain Marvel",
+			"phase": 5,
+			"released": "2023-11-10"
+		},
+		{
+			"name": "Echo",
+			"wiki": "Echo (Disney+ series)",
+			"characters": [
+				"Hawkeye",
+				"Daredevil",
+				"Echo",
+				"William Lopez",
+				"Kingpin"
+			],
+			"series": "Echo",
+			"phase": 5,
+			"released": "2024-01-09"
+		},
+		{
+			"name": "Deadpool & Wolverine",
+			"wiki": "Deadpool & Wolverine",
+			"characters": [
+				"Happy Hogan",
+				"Nick Fury",
+				"Gambit",
+				"Hunter B-15",
+				"Bullseye"
+			],
+			"series": "Deadpool",
+			"phase": 5,
+			"released": "2024-07-26"
+		},
+		{
+			"name": "Agatha All Along",
+			"wiki": "Agatha All Along",
+			"characters": [
+				"Billy Maximoff",
+				"Agatha Harkness",
+				"Ralph Bohner",
+				"Sharon Davis",
+				"Norm",
+				"Phil Jones",
+				"Dottie Jones",
+				"Herb",
+				"Dennis Webber"
+			],
+			"series": "Agatha All Along",
+			"phase": 5,
+			"released": "2024-09-18"
+		},
+		{
+			"name": "Captain America: Brave New World",
+			"wiki": "Captain America: Brave New World",
+			"characters": [
+				"Betty Ross",
+				"Samuel Sterns",
+				"Winter Soldier",
+				"Sam Wilson",
+				"Joaqu\u00edn Torres",
+				"Isaiah Bradley"
+			],
+			"series": "Captain America",
+			"phase": 5,
+			"released": "2025-02-14"
+		},
+		{
+			"name": "Daredevil: Born Again (Season 1)",
+			"wiki": "Daredevil: Born Again",
+			"characters": [
+				"Daredevil",
+				"Yusuf Khan",
+				"Bullseye",
+				"The Punisher",
+				"Sheila Rivera",
+				"Jack Duquesne",
+				"Kingpin",
+				"Karen Page"
+			],
+			"season": 1,
+			"series": "Daredevil",
+			"phase": 5,
+			"released": "2025-03-04"
+		},
+		{
+			"name": "Thunderbolts*",
+			"wiki": "Thunderbolts*",
+			"characters": [
+				"Winter Soldier",
+				"Ghost",
+				"Yelena Belova",
+				"Red Guardian",
+				"Taskmaster",
+				"Valentina Allegra de Fontaine",
+				"Sentry",
+				"U.S. Agent"
+			],
+			"series": "Thunderbolts",
+			"phase": 5,
+			"released": "2025-05-02"
+		},
+		{
+			"name": "Ironheart",
+			"wiki": "Ironheart (Disney+ series)",
+			"characters": [
+				"Ironheart"
+			],
+			"series": "Ironheart",
+			"phase": 5,
+			"released": "2025-06-24"
+		},
+		{
+			"name": "The Fantastic 4: First Steps",
+			"wiki": "The Fantastic 4: First Steps",
+			"characters": [
+				"Mr. Fantastic",
+				"Invisible Woman",
+				"Thing",
+				"Human Torch",
+				"Doctor Doom"
+			],
+			"series": "Fantastic Four",
+			"phase": 6,
+			"released": "2025-07-25"
+		},
+		{
+			"name": "Wonder Man",
+			"wiki": "Wonder Man (Disney+ series)",
+			"characters": [
+				"Trevor Slattery",
+				"P. Cleary"
+			],
+			"series": "Wonder Man",
+			"phase": 6,
+			"released": "2026-01-27"
+		},
+		{
+			"name": "Daredevil: Born Again (Season 2)",
+			"wiki": "Daredevil: Born Again",
+			"characters": [
+				"Daredevil",
+				"Bullseye",
+				"Sheila Rivera",
+				"Jack Duquesne",
+				"Kingpin",
+				"Karen Page"
+			],
+			"season": 2,
+			"series": "Daredevil",
+			"phase": 6,
+			"released": "2026-03-24"
+		},
+		{
+			"name": "The Punisher: One Last Kill",
+			"wiki": "The Punisher: One Last Kill",
+			"characters": [
+				"The Punisher",
+				"Karen Page"
+			],
+			"series": "The Punisher",
+			"phase": 6,
+			"released": "2026-05-12"
+		},
+		{
+			"name": "Spider-Man: Brand New Day",
+			"wiki": "Spider-Man: Brand New Day",
+			"characters": [
+				"Hulk",
+				"Spider-Man",
+				"May Parker",
+				"Ned Leeds",
+				"Cindy Moon",
+				"Yelena Belova",
+				"The Punisher",
+				"Sheila Rivera"
+			],
+			"series": "Spider-Man",
+			"phase": 6,
+			"released": "2026-07-31"
+		},
+		{
+			"name": "VisionQuest",
+			"wiki": "VisionQuest",
+			"characters": [
+				"Raza",
+				"Vision",
+				"Ultron",
+				"F.R.I.D.A.Y.",
+				"Edwin Jarvis",
+				"E.D.I.T.H.",
+				"Tommy Maximoff",
+				"Billy Maximoff"
+			],
+			"series": "VisionQuest",
+			"phase": 6,
+			"released": "2026-10-13"
+		},
+		{
+			"name": "Avengers: Doomsday",
+			"wiki": "Avengers: Doomsday",
+			"characters": [
+				"Thor",
+				"Loki",
+				"Captain America",
+				"Winter Soldier",
+				"Peggy Carter",
+				"Sam Wilson",
+				"Ant-Man",
+				"Cassie Lang",
+				"Shuri",
+				"M'Baku",
+				"Ghost",
+				"Yelena Belova",
+				"Red Guardian",
+				"Shang-Chi",
+				"Professor X",
+				"Love",
+				"Namor",
+				"Namora",
+				"Kate Bishop",
+				"Beast",
+				"Gambit",
+				"Joaqu\u00edn Torres",
+				"Sentry",
+				"U.S. Agent",
+				"Mr. Fantastic",
+				"Invisible Woman",
+				"Thing",
+				"Human Torch",
+				"Doctor Doom"
+			],
+			"series": "Avengers",
+			"phase": 6,
+			"released": "2026-12-18"
+		}
+	]
+}
