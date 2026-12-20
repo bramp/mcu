@@ -10,18 +10,18 @@ by Andrew Brampton ([bramp.net](https://bramp.net)) (c) 2018-2026
 [![Deploy to GitHub Pages](https://github.com/bramp/mcu/actions/workflows/deploy.yml/badge.svg)](https://github.com/bramp/mcu/actions/workflows/deploy.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-[Live Site](https://bramp.github.io/mcu/) · [Blog Post](https://blog.bramp.net/post/2018/04/08/the-mcu/)
+[Live Site](https://bramp.net/mcu/) · [Blog Post](https://blog.bramp.net/post/2018/04/08/the-mcu/)
 
 ---
 
 ## Charts
 
-- **Home**: [index.html](https://bramp.github.io/mcu/)
-- **Films (Phases 1–6)**: [film.html](https://bramp.github.io/mcu/film.html)
-- **Combined (Films + Disney+)**: [all.html](https://bramp.github.io/mcu/all.html)
-- **Disney+ Series & Specials**: [disney.html](https://bramp.github.io/mcu/disney.html)
-- **ABC Television**: [abc.html](https://bramp.github.io/mcu/abc.html)
-- **Netflix Television**: [netflix.html](https://bramp.github.io/mcu/netflix.html)
+- **Home**: [index.html](https://bramp.net/mcu/)
+- **Films (Phases 1–6)**: [film.html](https://bramp.net/mcu/film.html)
+- **Combined (Films + Disney+)**: [all.html](https://bramp.net/mcu/all.html)
+- **Disney+ Series & Specials**: [disney.html](https://bramp.net/mcu/disney.html)
+- **ABC Television**: [abc.html](https://bramp.net/mcu/abc.html)
+- **Netflix Television**: [netflix.html](https://bramp.net/mcu/netflix.html)
 
 ## Development
 
