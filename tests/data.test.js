@@ -162,7 +162,7 @@ describe("static site build", () => {
       expect(builtFilmHtml).toMatch(/\.\/narrative\.js\?v=[0-9a-f]{8}/);
       expect(builtFilmHtml).toMatch(/film\.json\?v=[0-9a-f]{8}/);
       expect(builtFilmHtml).toMatch(
-        /property="og:image"\s+content="https:\/\/bramp\.github\.io\/mcu\/og-image\.jpg"/
+        /property="og:image"\s+content="https:\/\/bramp\.net\/mcu\/og-image\.jpg"/
       );
       expect(builtChartJs).toMatch(/\.\/narrative\.js\?v=[0-9a-f]{8}/);
     } finally {
