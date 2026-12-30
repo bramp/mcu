@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   cpSync,
@@ -11,15 +12,38 @@ import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DIST = path.join(ROOT, "dist");
+const SITE_URL = "https://bramp.net/mcu";
 
-const HTML_FILES = [
-  "index.html",
-  "film.html",
-  "abc.html",
-  "netflix.html",
-  "disney.html",
-  "all.html",
+const SITEMAP_PAGES = [
+  { file: "index.html", loc: `${SITE_URL}/`, sources: ["index.html"] },
+  {
+    file: "film.html",
+    loc: `${SITE_URL}/film.html`,
+    sources: ["film.html", "film.json", "film.csv"],
+  },
+  {
+    file: "all.html",
+    loc: `${SITE_URL}/all.html`,
+    sources: ["all.html", "all.json", "film.csv", "disney.csv"],
+  },
+  {
+    file: "disney.html",
+    loc: `${SITE_URL}/disney.html`,
+    sources: ["disney.html", "disney.json", "disney.csv"],
+  },
+  {
+    file: "abc.html",
+    loc: `${SITE_URL}/abc.html`,
+    sources: ["abc.html", "abc.json", "abc.csv"],
+  },
+  {
+    file: "netflix.html",
+    loc: `${SITE_URL}/netflix.html`,
+    sources: ["netflix.html", "netflix.json", "netflix.csv"],
+  },
 ];
+
+const HTML_FILES = SITEMAP_PAGES.map((page) => page.file);
 
 const ASSET_FILES = [
   "common.css",
@@ -38,6 +62,54 @@ function shortHash(filePath) {
     .update(readFileSync(filePath))
     .digest("hex")
     .slice(0, 8);
+}
+
+function escapeXml(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
+function getLastMod(rootDir, sources) {
+  const existing = sources.filter((file) =>
+    existsSync(path.join(rootDir, file))
+  );
+  if (existing.length === 0) return null;
+  try {
+    const out = execFileSync(
+      "git",
+      ["log", "-1", "--format=%cI", "--", ...existing],
+      { cwd: rootDir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    return out || null;
+  } catch {
+    return null;
+  }
+}
+
+export function generateSitemap(rootDir = ROOT) {
+  const entries = SITEMAP_PAGES.filter((page) =>
+    existsSync(path.join(rootDir, page.file))
+  ).map((page) => {
+    const lastmod = getLastMod(rootDir, page.sources);
+    const lines = ["  <url>", `    <loc>${escapeXml(page.loc)}</loc>`];
+    if (lastmod) {
+      lines.push(`    <lastmod>${escapeXml(lastmod)}</lastmod>`);
+    }
+    lines.push("  </url>");
+    return lines.join("\n");
+  });
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries,
+    "</urlset>",
+    "",
+  ].join("\n");
 }
 
 export function build(rootDir = ROOT, distDir = DIST) {
@@ -99,6 +171,14 @@ export function build(rootDir = ROOT, distDir = DIST) {
     writeFileSync(path.join(distDir, file), html, "utf8");
     copied.push(file);
   }
+
+  // Generate sitemap.xml with per-URL git commit lastmod timestamps.
+  writeFileSync(
+    path.join(distDir, "sitemap.xml"),
+    generateSitemap(rootDir),
+    "utf8"
+  );
+  copied.push("sitemap.xml");
 
   return copied;
 }

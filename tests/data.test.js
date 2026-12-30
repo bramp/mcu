@@ -142,6 +142,7 @@ describe("static site build", () => {
         "all.json",
         "abc.json",
         "netflix.json",
+        "sitemap.xml",
       ]) {
         expect(copied).toContain(expected);
         expect(existsSync(path.join(outDir, expected))).toBe(true);
@@ -165,6 +166,40 @@ describe("static site build", () => {
         /property="og:image"\s+content="https:\/\/bramp\.net\/mcu\/og-image\.jpg"/
       );
       expect(builtChartJs).toMatch(/\.\/narrative\.js\?v=[0-9a-f]{8}/);
+
+      // Verify every HTML page declares its canonical URL.
+      const expectedUrls = [
+        ["index.html", "https://bramp.net/mcu/"],
+        ["film.html", "https://bramp.net/mcu/film.html"],
+        ["all.html", "https://bramp.net/mcu/all.html"],
+        ["disney.html", "https://bramp.net/mcu/disney.html"],
+        ["abc.html", "https://bramp.net/mcu/abc.html"],
+        ["netflix.html", "https://bramp.net/mcu/netflix.html"],
+      ];
+      for (const [file, url] of expectedUrls) {
+        const html = readFileSync(path.join(outDir, file), "utf8");
+        expect(html).toContain(`<link rel="canonical" href="${url}" />`);
+        expect(html).toContain(`<meta property="og:url" content="${url}" />`);
+      }
+
+      // Verify generated sitemap.xml lists all 6 URLs with W3C Datetime lastmod.
+      const sitemapXml = readFileSync(path.join(outDir, "sitemap.xml"), "utf8");
+      expect(sitemapXml).toContain(
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+      );
+      expect(sitemapXml).not.toContain("<priority>");
+      expect(sitemapXml).not.toContain("<changefreq>");
+      const urlBlocks = [...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+      expect(urlBlocks).toHaveLength(expectedUrls.length);
+      for (const [, url] of expectedUrls) {
+        const block = urlBlocks.find((m) => m[1].includes(`<loc>${url}</loc>`));
+        expect(block, `missing sitemap entry for ${url}`).toBeTruthy();
+        const lastmodMatch = block[1].match(/<lastmod>([^<]+)<\/lastmod>/);
+        expect(lastmodMatch, `missing <lastmod> for ${url}`).toBeTruthy();
+        expect(lastmodMatch[1]).toMatch(
+          /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2}))?$/
+        );
+      }
     } finally {
       rmSync(outDir, { recursive: true, force: true });
     }
